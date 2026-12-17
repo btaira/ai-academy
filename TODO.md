@@ -48,6 +48,8 @@
   - [x] Fixed all three to absolute GitHub blob URLs (`https://github.com/btaira/ai-academy/blob/master/docs/...`), which resolve correctly regardless of how/where the HTML is hosted. Verified all three render with the correct `href` in a live browser check, and all three URLs return HTTP 200.
 
   **Verification:** `node scripts/validate.js` passed (162/162 panels); see https://claude.ai/code/artifact/8ca5c360-5521-4dfe-b012-c211c1efd3e0
+- [x] LLM - Running LLM models locally - incorporate and link https://youtu.be/8VEFXOXcTgM (GGUF vs MLX vs NVFP4)
+  - Formats, filename decoding, hardware pairings, mistakes and the video box are in `llm:localllm`. Follow-up check against the full transcript and primary sources corrected Ollama's MLX support, `UD`/`oQ` naming, and added a real 27B file size. Notes: `docs/sources/model-file-formats.md`.
 - At Prompting - Structured Output
 - [ ] API - Add link to: https://developers.openai.com/api/docs, https://platform.claude.com/docs/en/home,
 - [ ] Scrape this article and include it somewhere most valuable: https://www.fastcompany.com/91568873/stop-asking-employees-to-adopt-ai
