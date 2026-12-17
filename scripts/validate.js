@@ -1,131 +1,100 @@
 #!/usr/bin/env node
 /**
  * AI Engineering Academy — Validation Script
- * 
- * Checks:
- * 1. JS syntax (node --check on the script block)
- * 2. Every module in COURSES has a matching panel in PANEL_CONTENT
- * 3. Reports stats: courses, modules, file size
- * 
- * Usage: node scripts/validate.js
+ * Checks syntax, unique course/module/panel IDs, panel roots, quiz data,
+ * and one-to-one registry coverage. No third-party dependencies.
  */
-
-const fs   = require('fs');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
+const vm = require('vm');
 
-const HTML_PATH = path.join(__dirname, '..', 'src', 'ai-academy.html');
-const TMP_JS    = '/tmp/academy-validate.js';
+const htmlPath = path.join(__dirname, '..', 'src', 'ai-academy.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
+const fail = message => { console.error('✗ ' + message); process.exit(1); };
+const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+if (!script) fail('HTML script block missing');
 
-// ── 1. Load the file ──────────────────────────────────────────────────────
-if (!fs.existsSync(HTML_PATH)) {
-  console.error(`✗ File not found: ${HTML_PATH}`);
-  console.error('  Make sure you are running from the project root.');
-  process.exit(1);
-}
-
-const html = fs.readFileSync(HTML_PATH, 'utf8');
-console.log(`\n── AI Engineering Academy Validator ──`);
-console.log(`File: ${HTML_PATH}`);
-console.log(`Size: ${(html.length / 1024).toFixed(1)} KB\n`);
-
-// ── 2. Extract the script block ───────────────────────────────────────────
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-if (!scriptMatch) {
-  console.error('✗ Could not find <script> block in HTML');
-  process.exit(1);
-}
-
-fs.writeFileSync(TMP_JS, scriptMatch[1]);
-
-// ── 3. Syntax check ───────────────────────────────────────────────────────
-let syntaxOk = false;
+console.log('\n── AI Engineering Academy Validator ──');
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'academy-validate-'));
+let syntaxError;
 try {
-  execSync(`node --check ${TMP_JS}`, { stdio: 'pipe' });
-  console.log('✓ JS syntax: clean');
-  syntaxOk = true;
-} catch (err) {
-  console.error('✗ JS SYNTAX ERROR:');
-  console.error(err.stderr.toString());
-  console.error('\nCommon causes:');
-  console.error('  • ${VAR} in panel HTML → escape as &#36;{VAR}');
-  console.error('  • ${{ }} GitHub Actions expr → escape as &#36;{{ }}');
-  console.error('  • Triple backticks → use &#96;&#96;&#96;');
-  console.error('  • Raw backtick in panel content → use <code class="inline">text</code>');
-  process.exit(1);
+  const tempFile = path.join(tempDir, 'academy.js');
+  fs.writeFileSync(tempFile, script);
+  execFileSync(process.execPath, ['--check', tempFile], { stdio: 'pipe' });
+} catch (error) {
+  syntaxError = error.stderr?.toString() || error.message;
+} finally {
+  fs.rmSync(tempDir, { recursive: true, force: true });
 }
+if (syntaxError) fail('JavaScript syntax: ' + syntaxError);
+console.log('✓ JavaScript syntax');
 
-// ── 4. Extract COURSES and PANEL_CONTENT ─────────────────────────────────
-let COURSES;
+const courseSource = script.match(/const COURSES = (\[[\s\S]*?\]); \/\/ end COURSES/)?.[1];
+const panelSource = script.match(/const PANEL_CONTENT = \{([\s\S]*?)\}; \/\/ end PANEL_CONTENT/)?.[1];
+if (!courseSource || !panelSource) fail('COURSES or PANEL_CONTENT marker missing');
+let courses;
 try {
-  const coursesMatch = scriptMatch[1].match(/const COURSES = (\[[\s\S]*?\]); \/\/ end COURSES/);
-  if (!coursesMatch) throw new Error('COURSES array not found');
-  eval(`COURSES = ${coursesMatch[1]}`); // eslint-disable-line no-eval
-} catch (e) {
-  console.error('✗ Could not parse COURSES array:', e.message);
-  process.exit(1);
+  courses = vm.runInNewContext(courseSource, {}, { timeout: 1000 });
+} catch (error) {
+  fail('Cannot parse course registry: ' + error.message);
 }
+if (!Array.isArray(courses)) fail('COURSES is not an array');
 
-const panelKeyPattern = /'([a-z][a-z0-9]*:[a-z][a-z0-9]*)'\s*:\s*\(\)/g;
+const errors = [];
 const panelKeys = new Set();
-let m;
-while ((m = panelKeyPattern.exec(html)) !== null) {
-  panelKeys.add(m[1]);
+const entries = [...panelSource.matchAll(/^\s*'([a-z][a-z0-9]*:[a-z][a-z0-9]*)'\s*:\s*\(\)/gm)];
+for (const [i, entry] of entries.entries()) {
+  const key = entry[1];
+  if (panelKeys.has(key)) errors.push('Duplicate panel: ' + key);
+  panelKeys.add(key);
+  const body = panelSource.slice(entry.index, entries[i + 1]?.index);
+  const actualId = body.match(/id="(panel-[a-z][a-z0-9]*-[a-z][a-z0-9]*)"/)?.[1];
+  const expectedId = 'panel-' + key.replace(':', '-');
+  if (actualId !== expectedId) errors.push(key + ': expected root ' + expectedId + ', got ' + actualId);
 }
 
-// ── 5. Cross-validate ─────────────────────────────────────────────────────
-const available = COURSES.filter(c => c.status === 'available');
-const comingSoon = COURSES.filter(c => c.status !== 'available');
-
-console.log(`\nCourses: ${COURSES.length} total (${available.length} available, ${comingSoon.length} coming-soon)`);
-console.log(`Panels:  ${panelKeys.size} panel keys found\n`);
-
-let totalModules = 0;
-let missingPanels = [];
-let allGood = true;
-
-available.forEach(course => {
-  const courseMissing = [];
-  let courseModules = 0;
-
-  course.sections.forEach(section => {
-    section.modules.forEach(mod => {
-      courseModules++;
-      totalModules++;
-      const key = `${course.id}:${mod.id}`;
-      if (!panelKeys.has(key)) {
-        courseMissing.push(key);
-        missingPanels.push(key);
-        allGood = false;
-      }
-    });
-  });
-
-  const status = courseMissing.length === 0 ? '✓' : '✗';
-  const detail = courseMissing.length > 0
-    ? ` (${courseMissing.length} missing panels)`
-    : ` (${courseModules} modules)`;
-  console.log(`  ${status} [${course.id}] ${course.longTitle}${detail}`);
-
-  if (courseMissing.length > 0) {
-    courseMissing.forEach(k => console.log(`      ↳ missing: '${k}'`));
+const courseIds = new Set();
+const moduleKeys = new Set();
+const available = courses.filter(course => course.status === 'available');
+for (const course of courses) {
+  if (courseIds.has(course.id)) errors.push('Duplicate course: ' + course.id);
+  courseIds.add(course.id);
+  if (course.status !== 'available') continue;
+  const modules = course.sections.flatMap(section => section.modules);
+  for (const module of modules) {
+    const key = course.id + ':' + module.id;
+    if (moduleKeys.has(key)) errors.push('Duplicate module: ' + key);
+    moduleKeys.add(key);
+    if (!panelKeys.has(key)) errors.push('Missing panel: ' + key);
   }
-});
-
-if (comingSoon.length > 0) {
-  console.log(`\n  ○ Coming soon: ${comingSoon.map(c => c.id).join(', ')}`);
+  if (modules.some(module => module.id === 'quiz')) {
+    if (!Array.isArray(course.quiz) || course.quiz.length < 8) {
+      errors.push(course.id + ': quiz requires at least 8 questions');
+    } else {
+      course.quiz.forEach((q, i) => {
+        if (!q.q?.trim() || !Array.isArray(q.options) || q.options.length !== 4 ||
+          q.options.some(o => typeof o !== 'string' || !o.trim()) ||
+          !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length ||
+          !q.explanation?.trim()) errors.push(course.id + ': invalid quiz question ' + (i + 1));
+      });
+    }
+    const quizPanel = entries.find(entry => entry[1] === course.id + ':quiz');
+    if (quizPanel) {
+      const idx = entries.indexOf(quizPanel);
+      const body = panelSource.slice(quizPanel.index, entries[idx + 1]?.index);
+      for (const id of ['quiz-container-', 'quiz-next-', 'quiz-score-', 'quiz-complete-']) {
+        if (!body.includes('id="' + id + course.id + '"')) errors.push(course.id + ': quiz DOM ID missing: ' + id + course.id);
+      }
+    }
+  }
+  console.log('  [' + course.id + '] ' + course.longTitle + ' (' + modules.length + ' modules)');
 }
-
-// ── 6. Summary ────────────────────────────────────────────────────────────
-console.log(`\n── Summary ──────────────────────────────────────────────`);
-console.log(`  Courses:       ${available.length}`);
-console.log(`  Total modules: ${totalModules}`);
-console.log(`  Panel keys:    ${panelKeys.size}`);
-console.log(`  File size:     ${(html.length / 1024).toFixed(1)} KB`);
-
-if (allGood) {
-  console.log(`\n✓ All panels matched. Academy is valid.\n`);
-} else {
-  console.log(`\n✗ ${missingPanels.length} panels missing. Add them to PANEL_CONTENT.\n`);
-  process.exit(1);
+for (const key of panelKeys) {
+  if (!moduleKeys.has(key)) errors.push('Orphan panel: ' + key);
 }
+console.log('\nCourses: ' + available.length + ' | Modules: ' + moduleKeys.size + ' | Panels: ' + panelKeys.size);
+console.log('File size: ' + (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1) + ' KiB');
+if (errors.length) fail(errors.join('\n✗ '));
+console.log('✓ Registry, panel roots and quiz data matched. Academy is valid.');

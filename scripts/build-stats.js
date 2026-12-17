@@ -36,14 +36,14 @@ available.forEach((c, i) => {
   console.log(`  ${String(i+1).padStart(2)}. [${c.id.padEnd(8)}] ${c.longTitle.padEnd(35)} ${String(mods).padStart(2)} modules`);
 });
 
-const fileSizeKB = (html.length / 1024).toFixed(1);
-const fileSizeMB = (html.length / 1024 / 1024).toFixed(2);
+const fileSizeKB = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
+const fileSizeMB = (Buffer.byteLength(html, 'utf8') / 1024 / 1024).toFixed(2);
 
 console.log('\n──────────────────────────────────────────────');
 console.log(`  Courses:    ${available.length}`);
 console.log(`  Modules:    ${totalModules}`);
 console.log(`  Panels:     ${panelKeys.size}`);
-console.log(`  File size:  ${fileSizeKB} KB (${fileSizeMB} MB)`);
+console.log(`  File size:  ${fileSizeKB} KiB (${fileSizeMB} MiB)`);
 console.log('──────────────────────────────────────────────\n');
 
 // Accent color inventory
@@ -52,3 +52,30 @@ available.forEach(c => {
   console.log(`    ${c.accentColor}  ${c.id}`);
 });
 console.log();
+
+// The human-readable registry is derived from the app, not a second source of truth.
+if (process.argv.includes('--write-registry')) {
+  const lines = [
+    '# Course Registry',
+    '',
+    'Generated from the COURSE data in src/ai-academy.html. Regenerate with',
+    '`node scripts/build-stats.js --write-registry` after changing the course catalog.',
+    '',
+    available.length + ' available courses · ' + totalModules + ' modules.',
+    ''
+  ];
+  for (const course of available) {
+    const count = course.sections.reduce((n, section) => n + section.modules.length, 0);
+    lines.push('## ' + course.id + ' — ' + course.longTitle + ' (' + count + ' modules)',
+      '**Metadata accent:** ' + course.accentColor + ' · **Class:** ' + course.accentClass,
+      '', '| Section | Module ID | Title |', '|---------|-----------|-------|');
+    for (const section of course.sections) {
+      for (const mod of section.modules) {
+        lines.push('| ' + [section.label, mod.id, mod.title].map(value => value.replace(/\|/g, '\\|')).join(' | ') + ' |');
+      }
+    }
+    lines.push('');
+  }
+  fs.writeFileSync(path.join(__dirname, '..', 'docs', 'course-registry.md'), lines.join('\n'));
+  console.log('Updated docs/course-registry.md');
+}

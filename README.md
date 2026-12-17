@@ -6,7 +6,8 @@ An interactive single-file HTML training platform covering AI engineering from f
 
 ```bash
 # Clone and open — no install required
-git clone <repo-url>
+git clone https://github.com/btaira/ai-academy.git
+cd ai-academy
 open src/ai-academy.html        # macOS
 start src/ai-academy.html       # Windows
 xdg-open src/ai-academy.html    # Linux
@@ -14,7 +15,7 @@ xdg-open src/ai-academy.html    # Linux
 
 ## What's Inside
 
-11 courses, 162 modules of hands-on AI engineering training. Course order
+12 courses, 175 modules of hands-on AI engineering training. Course order
 follows the learner journey: model fundamentals → communicating with it →
 managing its inputs → grounding it in data → practical synthesis →
 connecting tools → autonomous agents → applying AI to software engineering
@@ -33,13 +34,14 @@ practice → a specialized vertical.
 | 9 | QA Stack & GitHub Actions | 14 | Unit tests, integration, E2E, GitHub Actions, AI test gen |
 | 10 | Docker with AI | 13 | Dockerfile, Compose, images, scripts, AI prompts |
 | 11 | AI for Hardware Engineers | 13 | Compliance, schematic review, BOM, test data, documentation |
+| 12 | Video Library | 13 | Curated AI engineering videos and related learning resources |
 
 Every course ends with a Go Deeper resource list, a scored Knowledge Check
 quiz, and a printable Quick Reference cheatsheet.
 
 ## Architecture
 
-Everything lives in `src/ai-academy.html` — one file, no build step, no dependencies.
+The core training application lives in `src/ai-academy.html` — one file, no build step, no application dependencies. The separate research papers library is in `src/papers/`; linked online resources and optional AI features may require network access.
 
 The platform is **data-driven**: adding a course means adding an entry to the `COURSES` array and corresponding panels to the `PANEL_CONTENT` object. The sidebar, navigation, quiz engine, and progress tracking all build themselves from those structures.
 
@@ -57,7 +59,7 @@ relative paths resolve differently (and break) between the two.
 
 ## Browser & Device Support
 
-Plain HTML/CSS/JS, no storage APIs, includes a `viewport` meta tag — it
+The core training app uses plain HTML/CSS/JS without storage APIs and includes a `viewport` meta tag — it
 runs in any modern browser with no install. Verified responsive down to
 tablet width (768px). Below that there's a single breakpoint
 (`@media (max-width: 740px)`) that narrows the sidebar to 210px rather
@@ -73,6 +75,9 @@ node scripts/validate.js
 
 # See stats
 node scripts/build-stats.js
+
+# Refresh the generated course registry after catalog changes
+node scripts/build-stats.js --write-registry
 ```
 
 To see a change rendered without a real browser (e.g. in this

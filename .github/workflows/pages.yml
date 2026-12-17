@@ -25,6 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate Academy
+        run: node scripts/validate.js
+
       - name: Build site
         run: |
           mkdir -p _site

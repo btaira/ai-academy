@@ -1,58 +1,94 @@
 # Course Registry
 
-All 11 courses with their module IDs — the source of truth for panel keys.
-Every entry `courseId:moduleId` must have a matching entry in PANEL_CONTENT.
+Generated from the COURSE data in src/ai-academy.html. Regenerate with
+`node scripts/build-stats.js --write-registry` after changing the course catalog.
 
----
+12 available courses · 175 modules.
 
-## mcp — Model Context Protocol (15 modules)
-**Accent:** #00D4FF · **Class:** ca-mcp
-
-| Section | Module ID | Title |
-|---------|-----------|-------|
-| Foundations | intro | What is MCP? |
-| Foundations | architecture | Architecture |
-| Foundations | protocol | The Protocol |
-| Integrations | web | Web Integration |
-| Integrations | mobile | Mobile Integration |
-| Integrations | desktop | Desktop Integration |
-| Integrations | vscode | VS Code |
-| Integrations | cli | CLI |
-| Integrations | agents | With Agents |
-| Ecosystem | vendors | Vendors |
-| Ecosystem | servers | Servers |
-| Ecosystem | security | Security |
-| Implementation | impl | Host Setup Guides |
-| Training | quiz | Knowledge Check |
-| Training | cheatsheet | Quick Reference |
-
----
-
-## agents — Agentic AI Systems (15 modules)
-**Accent:** #FFB347 · **Class:** ca-agents
+## llm — LLM Fundamentals (16 modules)
+**Metadata accent:** #F472B6 · **Class:** ca-llm
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
-| Foundations | what | What Are Agents? |
-| Foundations | loop | The Agent Loop |
-| Foundations | reasoning | Reasoning Patterns |
-| Core Capabilities | memory | Memory |
-| Core Capabilities | tools | Tools |
-| Core Capabilities | planning | Planning |
-| Advanced | multiagent | Multi-Agent |
-| Advanced | frameworks | Frameworks |
-| Advanced | safety | Safety |
-| In Practice | eval | Evaluation |
-| In Practice | patterns | Patterns |
-| In Practice | vendors2 | Vendors |
-| Implementation | impl | Host Setup Guides |
+| Getting Started | overview | The Big Picture |
+| Getting Started | params | Generation Parameters |
+| Getting Started | localllm | Running Models Locally |
+| Under the Hood | tokens | Tokenization |
+| Under the Hood | embeddings | Embeddings & Vectors |
+| Under the Hood | attention | Attention |
+| Under the Hood | architecture | Architecture |
+| Under the Hood | context | Context Windows |
+| Smaller & Faster | quantization | Quantization |
+| Smaller & Faster | inference | Inference Internals |
+| Training & Alignment | training | How Models Learn |
+| Training & Alignment | rlhf | RLHF & Alignment |
+| Training & Alignment | limits | Limits & Failure Modes |
+| Training | godeeper | Go Deeper |
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
----
+## prompts — Prompt Engineering (14 modules)
+**Metadata accent:** #A78BFA · **Class:** ca-prompts
 
-## skills — AI Skills Training (16 modules)
-**Accent:** #4EEEA8 · **Class:** ca-skills
+| Section | Module ID | Title |
+|---------|-----------|-------|
+| Fundamentals | basics | Prompt Anatomy |
+| Fundamentals | system | System Prompts |
+| Fundamentals | shots | Zero & Few-Shot |
+| Reasoning Techniques | cot | Chain of Thought |
+| Reasoning Techniques | advanced | Advanced Reasoning |
+| Reasoning Techniques | decompose | Decomposition |
+| Mastery | structured | Structured Output |
+| Mastery | injection | Injection Defense |
+| Mastery | optimize | Prompt Optimization |
+| Mastery | antipatterns | Anti-Patterns |
+| Training | impl | Host Setup Guides |
+| Training | godeeper | Go Deeper |
+| Training | quiz | Knowledge Check |
+| Training | cheatsheet | Quick Reference |
+
+## ctx — Context Engineering (14 modules)
+**Metadata accent:** #38BDF8 · **Class:** ca-ctx
+
+| Section | Module ID | Title |
+|---------|-----------|-------|
+| Foundations | what | What & Why |
+| Foundations | budget | The Token Budget |
+| Foundations | anatomy | Anatomy of Context |
+| Core Techniques | ordering | Ordering & Position |
+| Core Techniques | compression | Compression |
+| Core Techniques | memory | Memory Systems |
+| Core Techniques | retrieval | Just-in-Time Retrieval |
+| Advanced | agents | Context for Agents |
+| Advanced | failures | Failure Modes |
+| Advanced | measure | Measuring & Tuning |
+| Training | patterns | Pattern Library |
+| Training | godeeper | Go Deeper |
+| Training | quiz | Knowledge Check |
+| Training | cheatsheet | Quick Reference |
+
+## rag — RAG Deep Dive (14 modules)
+**Metadata accent:** #2DD4BF · **Class:** ca-rag
+
+| Section | Module ID | Title |
+|---------|-----------|-------|
+| Foundations | why | Why RAG? |
+| Foundations | pipeline | The RAG Pipeline |
+| Foundations | embeddings | Embeddings |
+| Retrieval Engine | chunking | Chunking Strategies |
+| Retrieval Engine | vectordbs | Vector Databases |
+| Retrieval Engine | hybrid | Hybrid Search |
+| Retrieval Engine | reranking | Reranking |
+| Production | advanced | Advanced Patterns |
+| Production | rageval | Evaluating RAG |
+| Production | ragprod | Production Ops |
+| Training | impl | Host Setup Guides |
+| Training | godeeper | Go Deeper |
+| Training | quiz | Knowledge Check |
+| Training | cheatsheet | Quick Reference |
+
+## skills — AI Skills Training (17 modules)
+**Metadata accent:** #4EEEA8 · **Class:** ca-skills
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
@@ -70,116 +106,56 @@ Every entry `courseId:moduleId` must have a matching entry in PANEL_CONTENT.
 | Professional Skills | debugging | Debugging AI Systems |
 | Skills Lab | scenarios | Scenario Exercises |
 | Skills Lab | impl | Host Setup Guides |
+| Skills Lab | godeeper | Go Deeper |
 | Skills Lab | quiz | Knowledge Check |
 | Skills Lab | cheatsheet | Quick Reference |
 
----
-
-## rag — RAG Deep Dive (13 modules)
-**Accent:** #2DD4BF · **Class:** ca-rag
+## mcp — Model Context Protocol (16 modules)
+**Metadata accent:** #00D4FF · **Class:** ca-mcp
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
-| Foundations | why | Why RAG? |
-| Foundations | pipeline | The RAG Pipeline |
-| Foundations | embeddings | Embeddings |
-| Retrieval Engine | chunking | Chunking Strategies |
-| Retrieval Engine | vectordbs | Vector Databases |
-| Retrieval Engine | hybrid | Hybrid Search |
-| Retrieval Engine | reranking | Reranking |
-| Production | advanced | Advanced Patterns |
-| Production | rageval | Evaluating RAG |
-| Production | ragprod | Production Ops |
-| Training | impl | Host Setup Guides |
+| Foundations | intro | What is MCP? |
+| Foundations | architecture | Architecture |
+| Foundations | protocol | Protocol Mechanics |
+| Integrations | web | Web AI / LLM |
+| Integrations | mobile | Mobile Apps |
+| Integrations | desktop | Desktop Apps |
+| Integrations | vscode | VS Code / IDEs |
+| Integrations | cli | CLI Tools |
+| Integrations | agents | Agents & Pipelines |
+| Ecosystem | vendors | Vendor Landscape |
+| Ecosystem | servers | Popular Servers |
+| Ecosystem | security | Security & Trust |
+| Implementation | impl | Host Setup Guides |
+| Training | godeeper | Go Deeper |
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
----
-
-## prompts — Prompt Engineering (13 modules)
-**Accent:** #A78BFA · **Class:** ca-prompts
+## agents — Agentic AI Systems (16 modules)
+**Metadata accent:** #FFB347 · **Class:** ca-agents
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
-| Fundamentals | basics | Prompt Anatomy |
-| Fundamentals | system | System Prompts |
-| Fundamentals | shots | Zero & Few-Shot |
-| Reasoning Techniques | cot | Chain of Thought |
-| Reasoning Techniques | advanced | Advanced Reasoning |
-| Reasoning Techniques | decompose | Decomposition |
-| Mastery | structured | Structured Output |
-| Mastery | injection | Injection Defense |
-| Mastery | optimize | Prompt Optimization |
-| Mastery | antipatterns | Anti-Patterns |
-| Training | impl | Host Setup Guides |
+| Foundations | what | What is an Agent? |
+| Foundations | loop | The Agent Loop |
+| Foundations | reasoning | Reasoning Strategies |
+| Core Capabilities | memory | Memory & State |
+| Core Capabilities | tools | Tool Use & Actions |
+| Core Capabilities | planning | Planning & Reflection |
+| Advanced Patterns | multiagent | Multi-Agent Systems |
+| Advanced Patterns | frameworks | Frameworks & SDKs |
+| Advanced Patterns | safety | Safety & Alignment |
+| In Practice | eval | Evals & Observability |
+| In Practice | patterns | Design Patterns |
+| In Practice | vendors2 | Vendor Landscape |
+| Implementation | impl | Host Setup Guides |
+| Training | godeeper | Go Deeper |
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
----
-
-## llm — LLM Fundamentals (12 modules)
-**Accent:** #F472B6 · **Class:** ca-llm
-
-| Section | Module ID | Title |
-|---------|-----------|-------|
-| Building Blocks | overview | The Big Picture |
-| Building Blocks | tokens | Tokenization |
-| Building Blocks | embeddings | Embeddings & Vectors |
-| The Transformer | attention | Attention |
-| The Transformer | architecture | Architecture |
-| The Transformer | context | Context Windows |
-| Training & Inference | training | How Models Learn |
-| Training & Inference | rlhf | RLHF & Alignment |
-| Training & Inference | inference | Inference & Sampling |
-| Training & Inference | limits | Limits & Failure Modes |
-| Training | quiz | Knowledge Check |
-| Training | cheatsheet | Quick Reference |
-
----
-
-## hwai — AI for Hardware Engineers (12 modules)
-**Accent:** #FB923C · **Class:** ca-hwai
-
-| Section | Module ID | Title |
-|---------|-----------|-------|
-| Orientation | intro | AI in the HW Lab |
-| Orientation | guardrails | Safety Guardrails |
-| Design & Review | schematic | Schematic & PCB Review |
-| Design & Review | compliance | Compliance Interpretation |
-| Design & Review | bom | BOM & Component Analysis |
-| Data & Docs | testdata | Test Data Analysis |
-| Data & Docs | docs | Documentation |
-| Data & Docs | datasheets | Datasheet Q&A (RAG) |
-| Deployment | workflow | Team Workflows |
-| Deployment | impl | Host Setup Guides |
-| Deployment | quiz | Knowledge Check |
-| Deployment | cheatsheet | Quick Reference |
-
----
-
-## ctx — Context Engineering (13 modules)
-**Accent:** #38BDF8 · **Class:** ca-ctx
-
-| Section | Module ID | Title |
-|---------|-----------|-------|
-| Foundations | what | What & Why |
-| Foundations | budget | The Token Budget |
-| Foundations | anatomy | Anatomy of Context |
-| Core Techniques | ordering | Ordering & Position |
-| Core Techniques | compression | Compression |
-| Core Techniques | memory | Memory Systems |
-| Core Techniques | retrieval | Just-in-Time Retrieval |
-| Advanced | agents | Context for Agents |
-| Advanced | failures | Failure Modes |
-| Advanced | measure | Measuring & Tuning |
-| Training | patterns | Pattern Library |
-| Training | quiz | Knowledge Check |
-| Training | cheatsheet | Quick Reference |
-
----
-
-## vibe — Managing Vibe-Coded Projects (14 modules)
-**Accent:** #F59E0B · **Class:** ca-vibe
+## vibe — Managing Vibe-Coded Projects (15 modules)
+**Metadata accent:** #F59E0B · **Class:** ca-vibe
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
@@ -195,13 +171,12 @@ Every entry `courseId:moduleId` must have a matching entry in PANEL_CONTENT.
 | Fighting Bloat | refactor | Refactoring Loop |
 | Practice | workflow | A Sustainable Workflow |
 | Practice | checklist | Health Checklist |
+| Practice | godeeper | Go Deeper |
 | Practice | quiz | Knowledge Check |
 | Practice | cheatsheet | Quick Reference |
 
----
-
-## qa — QA Stack & GitHub Actions (13 modules)
-**Accent:** #34D399 · **Class:** ca-qa
+## qa — QA Stack & GitHub Actions (14 modules)
+**Metadata accent:** #34D399 · **Class:** ca-qa
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
@@ -216,13 +191,12 @@ Every entry `courseId:moduleId` must have a matching entry in PANEL_CONTENT.
 | GitHub Actions | pipeline | Full CI Pipeline |
 | GitHub Actions | autogen | Auto-Generate Tests |
 | Practice | maintenance | Maintaining Tests |
+| Practice | godeeper | Go Deeper |
 | Practice | quiz | Knowledge Check |
 | Practice | cheatsheet | Quick Reference |
 
----
-
-## docker — Docker with AI (12 modules)
-**Accent:** #60A5FA · **Class:** ca-docker
+## docker — Docker with AI (13 modules)
+**Metadata accent:** #60A5FA · **Class:** ca-docker
 
 | Section | Module ID | Title |
 |---------|-----------|-------|
@@ -232,9 +206,48 @@ Every entry `courseId:moduleId` must have a matching entry in PANEL_CONTENT.
 | Building with AI | aibuilding | AI Build Prompts |
 | Building with AI | images | Image Management |
 | Building with AI | security | Security & Hardening |
-| Automation | scripts | Session Scripts |
+| Automation | scripts | Session Scripts (.bat/.sh) |
 | Automation | compose2 | Multi-Service Compose |
 | Automation | cicd | Docker in CI/CD |
 | Practice | maintain | Maintaining Images |
+| Practice | godeeper | Go Deeper |
 | Practice | quiz | Knowledge Check |
 | Practice | cheatsheet | Quick Reference |
+
+## hwai — AI for Hardware Engineers (13 modules)
+**Metadata accent:** #FB923C · **Class:** ca-hwai
+
+| Section | Module ID | Title |
+|---------|-----------|-------|
+| Orientation | intro | AI in the HW Lab |
+| Orientation | guardrails | Safety Guardrails |
+| Design & Review | schematic | Schematic & PCB Review |
+| Design & Review | compliance | Compliance Interpretation |
+| Design & Review | bom | BOM & Component Analysis |
+| Data & Docs | testdata | Test Data Analysis |
+| Data & Docs | docs | Documentation |
+| Data & Docs | datasheets | Datasheet Q&A (RAG) |
+| Deployment | workflow | Team Workflows |
+| Deployment | impl | Host Setup Guides |
+| Deployment | godeeper | Go Deeper |
+| Deployment | quiz | Knowledge Check |
+| Deployment | cheatsheet | Quick Reference |
+
+## learn — Video Library (13 modules)
+**Metadata accent:** #F43F5E · **Class:** ca-learn
+
+| Section | Module ID | Title |
+|---------|-----------|-------|
+| Foundations | intro | What Is AI? |
+| Foundations | math | AI = Math & Data |
+| Foundations | neural | Neural Networks |
+| Foundations | llmbasics | LLM Basics |
+| Using AI Well | limits | Limits & Trust |
+| Using AI Well | prompting | Better Prompting |
+| Tools & Building | tools | AI + Tools |
+| Tools & Building | building | Building with AI |
+| Tools & Building | safety | Staying Safe |
+| The Big Picture | future | Big Questions |
+| Reference | godeeper | Go Deeper |
+| Reference | quiz | Knowledge Check |
+| Reference | cheatsheet | Quick Reference |

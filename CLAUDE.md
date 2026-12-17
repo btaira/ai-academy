@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Brief
 A single-file HTML interactive training platform covering AI engineering topics.
-Built iteratively with Claude. 11 courses, 148 modules, ~710KB.
+Built iteratively with Claude. 12 courses, 175 modules (see build-stats.js for current counts).
 The entire app — data, UI, logic, styles — lives in one file: `src/ai-academy.html`.
 
 ## Tech Stack
@@ -24,7 +24,7 @@ ai-academy/
     paper-schema.json        # The record contract
   docs/
     architecture.md          # How the data-driven system works
-    course-registry.md       # All 11 courses and their module IDs
+    course-registry.md       # Generated course/module registry
     decisions.md             # Key architectural decisions log
     adding-a-course.md       # Step-by-step guide for new courses
   prompts/
@@ -97,6 +97,7 @@ Each course gets a CSS class in the style block:
 ```bash
 node scripts/validate.js          # syntax check + panel/registry cross-validation
 node scripts/build-stats.js       # count courses, modules, file size
+node scripts/build-stats.js --write-registry # regenerate docs after course/module changes
 open src/ai-academy.html          # preview in browser (macOS)
 start src/ai-academy.html         # preview in browser (Windows)
 ```
@@ -164,10 +165,11 @@ Order follows the learner journey: model fundamentals → communicating with it 
 9. qa — QA Stack & GitHub Actions (14 modules)
 10. docker — Docker with AI (13 modules)
 11. hwai — AI for Hardware Engineers (13 modules)
+12. learn — Video Library (13 modules)
 
 ## Accent Colors (do not reuse)
 mcp=#00D4FF · agents=#FFB347 · skills=#4EEEA8 · rag=#2DD4BF · prompts=#A78BFA
-llm=#F472B6 · hwai=#FB923C · ctx=#38BDF8 · vibe=#F59E0B · qa=#34D399 · docker=#60A5FA
+llm=#F472B6 · hwai=#FB923C · ctx=#38BDF8 · vibe=#F59E0B · qa=#34D399 · docker=#60A5FA · learn=#F43F5E
 
 ## Papers library (`src/papers/`)
 
