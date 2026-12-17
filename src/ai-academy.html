@@ -6919,10 +6919,11 @@ prob:    0.50       0.30        0.15       0.04      0.01
   <h2>The Tools</h2>
   <table class="data-table">
     <tr><th>Tool</th><th>What it is</th><th>Best for</th></tr>
-    <tr><td><span class="hl">Ollama</span></td><td>CLI + local server, one-line model pulls, OpenAI-compatible API</td><td>Fastest path from zero to a running local model</td></tr>
-    <tr><td><span class="hl-amber">llama.cpp</span></td><td>The underlying C++ inference engine most local tools are built on</td><td>Maximum control, runs on almost anything (CPU-only included)</td></tr>
-    <tr><td><span class="hl-green">LM Studio</span></td><td>Desktop GUI app over llama.cpp — model browser, chat UI, local API server</td><td>Non-CLI users who want a point-and-click experience</td></tr>
-    <tr><td><span class="hl-violet">vLLM</span></td><td>High-throughput serving engine for self-hosting at scale (continuous batching, multi-GPU)</td><td>Self-hosting for many concurrent users, not a single laptop</td></tr>
+    <tr><td><span class="hl">Ollama</span></td><td>CLI + local server, one-line model pulls, OpenAI-compatible API; runs quietly in the background</td><td>Fastest path from zero to a running local model; coding editors and agents connect to it without data leaving your machine</td></tr>
+    <tr><td><span class="hl-amber">LM Studio</span></td><td>Free desktop GUI — searches Hugging Face directly, shows whether a model fits your RAM, runs both GGUF and MLX</td><td>Beginners who want a point-and-click experience with built-in model discovery</td></tr>
+    <tr><td><span class="hl-green">oMLX</span></td><td>MLX-specialist CLI and server for Apple Silicon Macs; uses names like <code class="inline">OQ4</code> or <code class="inline">OQ25</code></td><td>Squeezing maximum speed out of an M-series Mac; pairs well with coding editors</td></tr>
+    <tr><td><span class="hl-violet">llama.cpp / llama-server</span></td><td>The underlying C++ inference engine; <code class="inline">llama-server</code> exposes an OpenAI-compatible HTTP endpoint</td><td>Maximum control; often supports new model architectures first; CPU-only capable</td></tr>
+    <tr><td style="color:var(--muted)">vLLM</td><td>High-throughput serving engine (continuous batching, multi-GPU)</td><td>Self-hosting for many concurrent users, not a single laptop</td></tr>
   </table>
   <h2>Quick Start: Ollama in 3 Commands</h2>
   <div class="code-block"><span class="code-label">// macOS / Linux / Windows (WSL)</span><span class="c">// 1. Install</span>
@@ -6936,19 +6937,53 @@ curl http://localhost:11434/v1/chat/completions \\
   -d <span class="s">'{"model":"llama3.1:8b","messages":[{"role":"user","content":"hi"}]}'</span></div>
   <div class="info-box"><strong>Installing on native Windows:</strong> The commands above target macOS/Linux/WSL. On plain Windows 10+, install <a class="resource-link" href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama for Windows<span class="ext-arrow">↗</span></a> (PowerShell one-liner: <code class="inline">irm https://ollama.com/install.ps1 | iex</code>, or download the <code class="inline">OllamaSetup.exe</code> installer directly). Prefer a GUI? <a class="resource-link" href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">LM Studio<span class="ext-arrow">↗</span></a> ships a native Windows app with no command line required. For maximum control, grab prebuilt <a class="resource-link" href="https://github.com/ggerganov/llama.cpp/releases" target="_blank" rel="noopener noreferrer">llama.cpp Windows binaries<span class="ext-arrow">↗</span></a> directly.</div>
   <h2>Will It Fit? The VRAM Rule of Thumb</h2>
-  <div class="info-box amber"><strong>Rough sizing:</strong> A model needs approximately <code class="inline">params × bytes-per-weight</code> of memory, plus overhead for the KV cache and activations. An 8B-parameter model at FP16 (2 bytes/weight) needs ~16GB just for weights; the same model 4-bit quantized needs ~4-5GB — which is why quantization (next module) is what makes running a capable model on consumer hardware possible at all.</div>
+  <div class="info-box amber"><strong>Rough sizing:</strong> A model needs approximately <code class="inline">params × bytes-per-weight</code> of memory, plus overhead for the KV cache and activations. An 8B-parameter model at FP16 (2 bytes/weight) needs ~16GB just for weights; the same model 4-bit quantized needs ~4-5GB — which is why quantization (next module) is what makes running a capable model on consumer hardware possible at all. <strong>Always leave a few GB free for conversation context</strong> — a good rule: model budget + ~4 GB for chat (e.g. ~8 GB model on a 16 GB Mac Mini).</div>
   <table class="data-table">
     <tr><th>Model size</th><th>FP16 (~2 bytes/param)</th><th>4-bit quantized (~0.5 bytes/param)</th></tr>
     <tr><td>7-8B</td><td>~16GB VRAM</td><td>~5GB VRAM — fits most gaming GPUs</td></tr>
     <tr><td>13-14B</td><td>~28GB VRAM</td><td>~8GB VRAM</td></tr>
+    <tr><td>27B</td><td>~54GB VRAM</td><td>~14GB VRAM</td></tr>
     <tr><td>70B</td><td>~140GB VRAM (multi-GPU)</td><td>~40GB VRAM</td></tr>
   </table>
   <h2>Model Formats You'll See</h2>
+  <p>When you search a model on Hugging Face you'll see files in several formats. Format determines whether a model can even open on your device — a GGUF engine cannot run MLX and vice versa.</p>
+  <table class="data-table">
+    <tr><th>Format</th><th>Runs on</th><th>Notes</th></tr>
+    <tr><td><span class="hl">GGUF</span></td><td>Windows, Mac, Linux — CPU + NVIDIA + AMD</td><td>The llama.cpp / Ollama / LM Studio default. A single file with weights, tokenizer, and metadata baked in. Can split layers across GPU and system memory.</td></tr>
+    <tr><td><span class="hl-green">MLX</span></td><td>Apple Silicon (M1 and newer) <em>only</em></td><td>Often faster than GGUF on a Mac. Used by LM Studio on Mac and oMLX. Uses labels like <code class="inline">4bit</code> or <code class="inline">8bit</code>.</td></tr>
+    <tr><td><span class="hl-violet">NVFP4</span></td><td>NVIDIA RTX 50 series / Spark chips <em>only</em></td><td>NVIDIA's 4-bit format. Faster than GGUF on supported hardware; no benefit on older NVIDIA cards or on a Mac.</td></tr>
+    <tr><td><span class="hl-amber">Safetensors</span></td><td>Servers / training pipelines</td><td>Large full-precision master files (FP16 — a 27B model is ~54 GB). <strong>Don't download for local inference</strong> — these are the source files the quantized versions are made from.</td></tr>
+    <tr><td style="color:var(--muted)">GPTQ / AWQ</td><td>Server GPU inference</td><td>Server-side quantization; used with vLLM. Not intended for desktop apps.</td></tr>
+    <tr><td style="color:var(--muted)">EXL2 / EXL3</td><td>Single-GPU desktop (ExLlama)</td><td>Fast on NVIDIA; niche. GGUF is the broader choice for most desktop users.</td></tr>
+    <tr><td style="color:var(--muted)">ONNX / OpenVINO</td><td>Intel AI laptops / cross-chip</td><td>Cross-chip formats relevant for Intel hardware with dedicated AI acceleration.</td></tr>
+  </table>
+  <h2>Decoding the File Name</h2>
+  <p>Once you've picked the right format, you still face a list of files like <code class="inline">Q4_K_M</code>, <code class="inline">Q8_0</code>, <code class="inline">IQ3_XXS</code>. Three questions resolve it:</p>
+  <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">1 — How much is it shrunk? (The Q number) <span class="acc-arrow">▾</span></div><div class="acc-body"><strong>Q8</strong> — roughly 8-bit, about half the full-precision size, nearly identical quality. <strong>Q6</strong> — slightly smaller, still excellent. <strong>Q4</strong> — roughly a quarter of the original size; the standard starting point for local inference, with minor quality loss. <strong>Q3 / Q2</strong> — tiny files but noticeably degraded reasoning.<br><br><strong>Practical rule:</strong> start at Q4, step up to Q6 or Q8 only if you have memory to spare or notice quality issues on your specific task, drop to Q3/Q2 only if Q4 won't fit.</div></div>
+  <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">2 — Which compression recipe? (The suffix) <span class="acc-arrow">▾</span></div><div class="acc-body">Suffixes in names like <code class="inline">Q4_K_M</code> or <code class="inline">IQ3_XXS</code> describe how the compression protects more important weights while compressing less critical ones more aggressively:<br><br><strong>K</strong> — smart quantization that protects sensitive weights. Size tiers: <strong>S</strong> (small), <strong>M</strong> (medium), <strong>L</strong> (large), <strong>XL</strong> (extra large). M or L are the safest everyday choices.<br><br><strong>IQ prefix</strong> (e.g. <code class="inline">IQ2</code>, <code class="inline">IQ3</code>) — improved-quality recipes that push harder on preserving accuracy at very low bit widths. Worth considering when you need extreme compression without losing as much quality as plain Q2/Q3.<br><br><strong>Practical pick:</strong> <code class="inline">Q4_K_M</code> is the community default — it's what most tools default to and what most community comparisons use as the baseline.</div></div>
+  <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">3 — Who uploaded it? (Trusted community sources) <span class="acc-arrow">▾</span></div><div class="acc-body">Model creators like Qwen, Google, or DeepSeek release original weights; community contributors convert them into the GGUF, MLX, and NVFP4 files you actually download. Stick to known uploaders:<br><br>• <strong>bartowski</strong> — widely trusted for GGUF conversions<br>• <strong>mlx-community</strong> — the standard source for MLX models on Mac<br>• <strong>Unsloth</strong> — uses a <code class="inline">UD</code> suffix for dynamic layer-by-layer compression that frequently tops quality benchmarks at a given size<br><br>Files from unfamiliar accounts may be untested or tampered with — a K_M or K_L from a trusted uploader is a safer pick than a slightly smaller file from an unknown source.</div></div>
+  <h2>Hardware + App Pairings</h2>
+  <table class="data-table">
+    <tr><th>Your hardware</th><th>Recommended format</th><th>Recommended app</th></tr>
+    <tr><td>Apple Silicon Mac (M1+)</td><td>MLX (fastest) or GGUF</td><td>LM Studio or oMLX for MLX; Ollama for GGUF</td></tr>
+    <tr><td>NVIDIA Windows PC (RTX 50 / Spark)</td><td>NVFP4 or GGUF</td><td>LM Studio or Ollama</td></tr>
+    <tr><td>NVIDIA Windows PC (older cards)</td><td>GGUF</td><td>LM Studio or Ollama</td></tr>
+    <tr><td>Intel / AMD desktop or laptop</td><td>GGUF</td><td>LM Studio</td></tr>
+  </table>
+  <h2>Mistakes to Avoid</h2>
   <ul class="checklist">
-    <li><strong style="color:var(--accent)">GGUF</strong> — the format used by llama.cpp/Ollama/LM Studio; a single file bundling weights + metadata, with the quantization level baked into the filename (e.g. <code class="inline">Q4_K_M</code>)</li>
-    <li><strong style="color:var(--accent)">safetensors</strong> — Hugging Face's standard weight format, typically full/half precision, used as the source models get quantized from</li>
+    <li><strong>Accidentally downloading Safetensors</strong> — these are the multi-GB master files, not the quantized versions. Check the file extension and size before downloading.</li>
+    <li><strong>Filling all available memory</strong> — if the model uses 100% of your RAM/VRAM it will slow to a crawl and lose context. Always leave a few GB free for the conversation.</li>
+    <li><strong>Expecting day-one support for brand-new models</strong> — when a new model drops, it typically takes a week or two for apps and engines to update, and those updates also improve prefill/decode speeds. Waiting a week is usually worth it.</li>
+    <li><strong>Using NVFP4 on older NVIDIA hardware</strong> — it only accelerates RTX 50 series / Spark chips. GGUF is still the right format for earlier cards.</li>
+    <li><strong>Files from untrusted uploaders</strong> — stick to well-known community accounts like bartowski, mlx-community, and Unsloth.</li>
   </ul>
   <div class="info-box green"><strong>Realistic expectations:</strong> A quantized 7-8B local model is good for drafting, summarizing, simple coding tasks, and offline experimentation — it will not match a frontier cloud model's reasoning depth or knowledge breadth. Match the tool to the task: local for privacy/offline/cost-sensitive work, cloud frontier models for your hardest problems.</div>
+  <h2>Watch: Choosing the Right Model File</h2>
+  <div class="info-box">
+    <a href="https://youtu.be/8VEFXOXcTgM" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/8VEFXOXcTgM/hqdefault.jpg" alt="Choosing the right model format and quantization on Hugging Face — video thumbnail" style="max-width:320px;width:100%;border-radius:8px;display:block;margin:4px 0 10px;"></a>
+    <strong>Choosing the Right Model File</strong> — covers why dozens of GGUF/MLX/NVFP4 versions exist for every model, how to decode names like Q4_K_M, which format fits your hardware, and common mistakes. <a class="resource-link" href="https://youtu.be/8VEFXOXcTgM" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="ext-arrow">↗</span></a>
+  </div>
 </div>`,
 
 'llm:quantization': () => `<div class="panel" id="panel-llm-quantization">
