@@ -3,9 +3,9 @@
 Generated from the COURSE data in src/ai-academy.html. Regenerate with
 `node scripts/build-stats.js --write-registry` after changing the course catalog.
 
-12 available courses · 175 modules.
+12 available courses · 186 modules.
 
-## llm — LLM Fundamentals (16 modules)
+## llm — LLM Fundamentals (19 modules)
 **Metadata accent:** #F472B6 · **Class:** ca-llm
 
 | Section | Module ID | Title |
@@ -18,10 +18,13 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Under the Hood | attention | Attention |
 | Under the Hood | architecture | Architecture |
 | Under the Hood | context | Context Windows |
+| Under the Hood | multimodal | Multimodal & Document Understanding |
 | Smaller & Faster | quantization | Quantization |
 | Smaller & Faster | inference | Inference Internals |
+| Smaller & Faster | serving | Local Serving & Benchmarking |
 | Training & Alignment | training | How Models Learn |
 | Training & Alignment | rlhf | RLHF & Alignment |
+| Training & Alignment | posttraining | Post-Training 2026 |
 | Training & Alignment | limits | Limits & Failure Modes |
 | Training | godeeper | Go Deeper |
 | Training | quiz | Knowledge Check |
@@ -47,7 +50,7 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
-## ctx — Context Engineering (14 modules)
+## ctx — Context Engineering (15 modules)
 **Metadata accent:** #38BDF8 · **Class:** ca-ctx
 
 | Section | Module ID | Title |
@@ -62,6 +65,7 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Advanced | agents | Context for Agents |
 | Advanced | failures | Failure Modes |
 | Advanced | measure | Measuring & Tuning |
+| Advanced | memoryprod | Memory Systems in Production |
 | Training | patterns | Pattern Library |
 | Training | godeeper | Go Deeper |
 | Training | quiz | Knowledge Check |
@@ -87,7 +91,7 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
-## skills — AI Skills Training (17 modules)
+## skills — AI Skills Training (19 modules)
 **Metadata accent:** #4EEEA8 · **Class:** ca-skills
 
 | Section | Module ID | Title |
@@ -100,9 +104,11 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Builder Skills | workflows | Workflow Automation |
 | Builder Skills | rag | RAG Fundamentals |
 | Builder Skills | finetuning | Fine-Tuning Basics |
+| Builder Skills | lora | Hands-on LoRA on Your ZBook |
 | Professional Skills | responsible | Responsible AI Use |
 | Professional Skills | collab | Human-AI Collaboration |
 | Professional Skills | cost | Cost & Token Economics |
+| Professional Skills | routing | Model Routing & Cost/Latency |
 | Professional Skills | debugging | Debugging AI Systems |
 | Skills Lab | scenarios | Scenario Exercises |
 | Skills Lab | impl | Host Setup Guides |
@@ -132,7 +138,7 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
-## agents — Agentic AI Systems (16 modules)
+## agents — Agentic AI Systems (21 modules)
 **Metadata accent:** #FFB347 · **Class:** ca-agents
 
 | Section | Module ID | Title |
@@ -145,8 +151,13 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Core Capabilities | planning | Planning & Reflection |
 | Advanced Patterns | multiagent | Multi-Agent Systems |
 | Advanced Patterns | frameworks | Frameworks & SDKs |
+| Advanced Patterns | graph | Graph Engineering & Loop Detection |
+| Advanced Patterns | harness | Agent Harness Engineering |
 | Advanced Patterns | safety | Safety & Alignment |
+| Advanced Patterns | agentsecurity | Agent Security & Governance |
 | In Practice | eval | Evals & Observability |
+| In Practice | evalsystem | Evals as an Engineering System |
+| In Practice | observability | Observability & Tracing |
 | In Practice | patterns | Design Patterns |
 | In Practice | vendors2 | Vendor Landscape |
 | Implementation | impl | Host Setup Guides |
