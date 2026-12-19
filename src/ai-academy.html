@@ -5292,7 +5292,7 @@ That is 128× fewer trainable numbers for this matrix.</div>
   </table>
 
   <h2>The build-out: Unsloth on your ZBook</h2>
-  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Unsloth</strong> is a fine-tuning library that wraps the standard Hugging Face stack (PEFT + TRL) with fused kernels — vendor claim ~2× faster, much less memory; treat speed numbers as vendor claims, the workflow convenience is the real win. What matters for you: <strong>AMD support is now official</strong> — AMD's own article lists Ryzen AI Max (Strix Halo, gfx1151) with full support on Windows + WSL + Linux, and Unsloth's installer auto-selects ROCm PyTorch wheels. Honest caveats: Linux/WSL2 remains the broadest-support path (Unsloth says so itself), Windows training is newer, and bitsandbytes/Triton gaps can still bite. <strong>Milestone 1 is a smoke test, not a training run:</strong> install, load an 8B model, train ~50 steps, save and reload the adapter. If that passes on native Windows, stay; if not, WSL2 Ubuntu is the fallback, dual-boot Linux the strongest option.</p>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Unsloth</strong> is a fine-tuning library that wraps the standard Hugging Face stack (PEFT + TRL) with fused kernels — vendor claim ~2× faster, much less memory; treat speed numbers as vendor claims, the workflow convenience is the real win. What matters for you: <strong>AMD support is now official</strong> — AMD's own article lists Ryzen AI Max (Strix Halo, gfx1151) with full support on Windows + WSL + Linux, and Unsloth's installer auto-selects ROCm PyTorch wheels. Honest caveats: Linux/WSL2 remains the broadest-support path (Unsloth says so itself), Windows training is newer, and bitsandbytes/Triton gaps can still bite. <strong>Path ranking for the ZBook:</strong> native Windows first (installer or AMD's pinned playbook recipe: PyTorch 2.12+ROCm 7.14 gfx1151 wheels — do not mix newest ROCm with Unsloth, versions are pinned for a reason), Linux/Docker if you need QLoRA/Triton, WSL2 Docker last (most moving parts). <strong>Milestone 1 is a smoke test:</strong> install, load 8B, train ~50 steps, save/reload adapter, export GGUF small before any big run.</p>
   <div class="code-block"><span class="code-label">// INSTALL (pick one)</span># Windows PowerShell:
 irm https://unsloth.ai/install.ps1 | iex
 
@@ -5338,9 +5338,11 @@ trainer = SFTTrainer(
         num_train_epochs=2, learning_rate=1e-4,
         lr_scheduler_type="cosine", warmup_ratio=0.05,
         logging_steps=10, save_strategy="epoch",
-        assistant_only_loss=True,   # train on replies, not on the prompts
+        optim="adamw_torch",      # NOT adamw_8bit: no bitsandbytes Windows ROCm build
     ),
 )
+# Loss on assistant tokens only: wrap with train_on_responses_only(trainer, ...)
+# using markers that match your chat template (see Unsloth guide).
 trainer.train()
 model.save_pretrained("adapter")          # small adapter only
 tokenizer.save_pretrained("adapter")</div>
