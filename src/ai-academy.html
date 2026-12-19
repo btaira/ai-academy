@@ -1288,24 +1288,25 @@ const COURSES = [
         { id: 'workflows',   icon: '🔄', title: 'Workflow Automation',    badge: '6' },
         { id: 'rag',         icon: '🔍', title: 'RAG Fundamentals',       badge: '7' },
         { id: 'finetuning',  icon: '🧬', title: 'Fine-Tuning Basics',     badge: '8' },
-        { id: 'lora',       icon: '🧬', title: 'Hands-on LoRA on Your ZBook', badge: '9' },
+        { id: 'lora',       icon: '🧬', title: 'What LoRA Is + Unsloth Build-Out', badge: '9' },
+        { id: 'abliteration', icon: '✂️', title: 'Abliteration: Removing Refusal', badge: '10' },
       ]
     },
     {
       label: 'Professional Skills',
       modules: [
-        { id: 'responsible', icon: '🛡', title: 'Responsible AI Use',     badge: '10'  },
-        { id: 'collab',      icon: '🤝', title: 'Human-AI Collaboration', badge: '11' },
-        { id: 'cost',        icon: '💰', title: 'Cost & Token Economics',  badge: '12' },
-        { id: 'routing',    icon: '🔀', title: 'Model Routing & Cost/Latency', badge: '13' },
-        { id: 'debugging',   icon: '🐛', title: 'Debugging AI Systems',   badge: '14' },
+        { id: 'responsible', icon: '🛡', title: 'Responsible AI Use',     badge: '11'  },
+        { id: 'collab',      icon: '🤝', title: 'Human-AI Collaboration', badge: '12' },
+        { id: 'cost',        icon: '💰', title: 'Cost & Token Economics',  badge: '13' },
+        { id: 'routing',    icon: '🔀', title: 'Model Routing & Cost/Latency', badge: '14' },
+        { id: 'debugging',   icon: '🐛', title: 'Debugging AI Systems',   badge: '15' },
       ]
     },
     {
       label: 'Skills Lab',
       modules: [
-        { id: 'scenarios',   icon: '🧪', title: 'Scenario Exercises',     badge: '15' },
-        { id: 'impl',        icon: '🚀', title: 'Host Setup Guides',      badge: '16' },
+        { id: 'scenarios',   icon: '🧪', title: 'Scenario Exercises',     badge: '16' },
+        { id: 'impl',        icon: '🚀', title: 'Host Setup Guides',      badge: '17' },
         { id: 'godeeper',    icon: '🔗', title: 'Go Deeper',        badge: ''   },
         { id: 'quiz',        icon: '🎯', title: 'Knowledge Check',        badge: ''   },
         { id: 'cheatsheet',  icon: '📋', title: 'Quick Reference',        badge: ''   },
@@ -5247,71 +5248,202 @@ longer than 3 consecutive days."
 </div>`,
 
 'skills:lora': () => `<div class="panel" id="panel-skills-lora">
-  <div class="breadcrumb">Skills › <span class="bc-accent">Builder Skills</span> › Hands-on LoRA on Your ZBook</div>
-  <h1>Hands-on LoRA <span class="hl">Fine-Tuning on the ZBook</span></h1>
-  <p class="lead">LoRA teaches an open-weight model your style, format, and task behavior by training a small adapter while the base stays frozen. On your ZBook (Ryzen AI Max+ PRO 395, Radeon 8060S/gfx1151, 128 GB unified, Windows 11) memory fits 8B easily, 32B workably — the constraint is the Windows/AMD training stack. Builds on Fine-Tuning Basics (skills:finetuning): prompt and retrieve first.</p>
+  <div class="breadcrumb">Skills › <span class="bc-accent">Builder Skills</span> › What LoRA Is + Unsloth Build-Out</div>
+  <h1>What LoRA Is, Then <span class="hl">Build One with Unsloth</span></h1>
+  <p class="lead">This lesson teaches one thing: how to change an open-weight model's <em>behavior</em> — format, tone, classification, tool-call syntax — by training a small add-on instead of retraining the whole model, and how to do it end-to-end on your ZBook with Unsloth. If you only remember one sentence: <strong>LoRA freezes the model and trains a small, removable correction beside it.</strong></p>
 
-  <h2>Basics: teach behavior, not facts</h2>
+  <h2>Start here: what is fine-tuning?</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">A pretrained model is a giant pile of numbers (weights) that already knows language. <strong>Fine-tuning</strong> shows it examples of the behavior you want — input → desired output — and nudges the weights so those outputs become more likely. Analogy: the base model is a trained engineer; fine-tuning is onboarding them to your team's report format. You are not teaching engineering, you are teaching <em>how your shop writes it up</em>.</p>
   <ul class="checklist">
-    <li><strong>Good targets:</strong> output format (JSON schema, report structure), tone, classification into your taxonomy, tool-call syntax, domain phrasing, escalation patterns.</li>
-    <li><strong>Bad targets:</strong> changing facts / cited knowledge — that is RAG; trained-in facts go stale, untraceable.</li>
-    <li><strong>LoRA in one line:</strong> freeze the base; beside selected matrices train two thin matrices whose product is the update. The adapter (tens–hundreds of MB) swaps/versions/deletes independently — bad adapter? Unload it.</li>
+    <li><strong>Good fine-tuning targets:</strong> always-JSON output, your severity taxonomy, terse review style, correct tool-call syntax, escalation phrasing.</li>
+    <li><strong>Bad targets:</strong> facts that change (standards clauses, prices, inventory). Trained-in facts go stale and carry no citation — that is RAG's job (Skills #7). Rule: <strong>fine-tune behavior, retrieve facts.</strong></li>
+    <li><strong>Try cheaper first:</strong> prompting → few-shot examples → RAG → fine-tune. Fine-tuning wins when the behavior must be reliable every time, at low latency, or on a small local model.</li>
   </ul>
 
-  <h2>Mechanism: rank, alpha, target modules, QLoRA</h2>
-  <p style="color:var(--muted2);margin-bottom:14px;">For frozen W (d<sub>out</sub>×d<sub>in</sub>), learn A (r×d<sub>in</sub>) and B (d<sub>out</sub>×r): h = Wx + (alpha/r)·BAx. B starts at zero, so training begins at exact base behavior. Trainable params per matrix: r·(d<sub>in</sub>+d<sub>out</sub>) instead of d<sub>in</sub>·d<sub>out</sub>. Premise (Hu et al. 2021): the fine-tune <em>change</em> is approximately low-rank, though weights are not.</p>
+  <h2>The problem LoRA solves</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Full fine-tuning</strong> updates every weight. For an 8B model that means storing weights + gradients + optimizer state at roughly 14–16 bytes per parameter — over 110 GB before activations, and you get a whole new 16 GB model copy per task. <strong>LoRA</strong> (Low-Rank Adaptation, Hu et al. 2021) asks: does the <em>change</em> really need to be that big? Their finding: the weight change from fine-tuning is approximately <strong>low-rank</strong> — it lives in a much smaller subspace than the weights themselves. So instead of learning a full change matrix, learn a thin one.</p>
+
+  <h2>The mechanism, in plain terms</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Every layer of the model multiplies your data by weight matrices, call one <strong>W</strong>. LoRA leaves W frozen and adds a correction made of two thin matrices, <strong>B</strong> and <strong>A</strong>:</p>
+  <div class="code-block"><span class="code-label">// THE WHOLE IDEA</span>output = W·x  +  (alpha / r) · B·A·x
+         └ frozen ┘   └──── trained ────┘
+
+W is 4096×4096  → 16.8M numbers (frozen)
+A is r×4096, B is 4096×r, with r=16 → 131K numbers (trained)
+That is 128× fewer trainable numbers for this matrix.</div>
   <ul class="checklist">
-    <li><strong>Rank r = capacity.</strong> r=8–16 for style/format, 32–64 for harder shifts or more data. Doubling r doubles adapter size; past what your data can constrain it buys overfitting.</li>
-    <li><strong>Alpha = strength.</strong> Scale is alpha/r, so alpha interacts with learning rate. Recipes: alpha=r (scale 1) or alpha=2r (scale 2). Change one of {alpha, lr} at a time.</li>
-    <li><strong>Targets = where.</strong> Attention only (q,k,v,o) is the original, smallest recipe. Adding MLP (gate,up,down) — PEFT <code class="inline">all-linear</code> — usually helps instruction/style tasks, ~3× adapter size.</li>
-    <li><strong>QLoRA</strong> (Dettmers et al. 2023): base frozen in 4-bit NF4, dequantized to bf16 for compute, gradients flow into bf16 adapters; base memory ÷~4. Caveat below: its usual implementation, bitsandbytes, is where Windows/ROCm is weakest.</li>
+    <li><strong>Rank r = capacity of the correction.</strong> r=8–16 handles style/format; r=32–64 for harder behavior shifts or more data. Bigger r = bigger adapter, more overfitting risk past what your data can constrain.</li>
+    <li><strong>Alpha = strength dial.</strong> The correction is scaled by alpha/r. Common recipes: alpha = r (scale 1) or alpha = 2r (scale 2). Alpha and learning rate interact — change one at a time.</li>
+    <li><strong>Target modules = where corrections go.</strong> Attention matrices only (q, k, v, o) is the original small recipe. Adding the MLP matrices (gate, up, down) — "all-linear" — usually helps instruction/style tasks at ~3× adapter size.</li>
+    <li><strong>B starts at zero</strong>, so on day one the adapter changes nothing; training grows the correction from exact base behavior. That is why LoRA rarely destroys a model the way full fine-tuning can.</li>
+    <li><strong>The adapter is a separate small file</strong> (tens to hundreds of MB). Swap it, version it, delete it — bad adapter? Unload it and the base model is untouched. One base + many adapters is the normal deployment shape.</li>
   </ul>
 
-  <h2>Worked numbers on 128 GB</h2>
+  <h2>QLoRA: same idea, compressed base</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>QLoRA</strong> (Dettmers et al. 2023) additionally stores the frozen base in 4-bit (NF4 format), dequantizing on the fly for compute, while the LoRA correction trains in bf16. Base memory drops ~4× (8B: ~16 GB → ~4 GB), which is how people fine-tune 65B models on one consumer GPU. On your 128 GB ZBook you often don't need it for 8B — plain bf16 LoRA fits easily — but it is the lever for 30B-class bases. Caveat: QLoRA's usual 4-bit engine, bitsandbytes, is the weakest link on Windows/ROCm (below).</p>
+
   <table class="data-table">
-    <tr><th>Base, r=16</th><th>Adapter attention-only</th><th>Adapter all-linear</th><th>Base bf16 / 4-bit</th></tr>
-    <tr><td>Llama-3.1-8B class (hidden 4096, 32 layers)</td><td>13.6M ≈ 27 MB</td><td>41.9M ≈ 84 MB</td><td>≈16 GB / ≈4 GB</td></tr>
-    <tr><td>Qwen3-32B class (hidden 5120, 64 layers)</td><td>—</td><td>134M ≈ 268 MB</td><td>≈64 GB / ≈16 GB</td></tr>
+    <tr><th>Approach</th><th>What trains</th><th>8B memory to train</th><th>Output artifact</th><th>Use when</th></tr>
+    <tr><td>Prompting / few-shot</td><td>nothing</td><td>inference only</td><td>a prompt</td><td>first try, always</td></tr>
+    <tr><td>RAG</td><td>nothing</td><td>inference + index</td><td>a retriever</td><td>facts, citations, freshness</td></tr>
+    <tr><td><span class="hl">LoRA</span></td><td>thin A/B matrices</td><td>~17 GB + activations</td><td>adapter, 10s–100s MB</td><td>reliable behavior, local model</td></tr>
+    <tr><td>QLoRA</td><td>thin A/B, 4-bit base</td><td>~6 GB + activations</td><td>adapter</td><td>big base, small memory</td></tr>
+    <tr><td>Full fine-tune</td><td>every weight</td><td>&gt;110 GB</td><td>whole new model</td><td>deep specialization, big data</td></tr>
   </table>
-  <p style="color:var(--muted2);margin-bottom:14px;">Overhead (gradients+Adam) ≈14 bytes/trainable param: ~0.6 GB (8B), ~1.9 GB (32B). Activations vary (batch×sequence); gradient checkpointing shrinks them for ~30% more compute. 8B bf16 LoRA ≈17 GB+activations: comfortable. 32B ≈66 GB+activations: fits 128 GB <em>if</em> GPU allocation (Variable Graphics Memory/UMA) allows — AMD advises ~20% RAM left for OS. Fitting ≠ fast: ~256 GB/s-class bandwidth makes 32B an overnight job; 8B is the iterate-fast default. Full FT at ~14–16 bytes/<em>base</em> param puts even 8B over 110 GB — LoRA makes this a training machine.</p>
 
-  <h2>Dataset and training loop</h2>
+  <h2>The build-out: Unsloth on your ZBook</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Unsloth</strong> is a fine-tuning library that wraps the standard Hugging Face stack (PEFT + TRL) with fused kernels — vendor claim ~2× faster, much less memory; treat speed numbers as vendor claims, the workflow convenience is the real win. What matters for you: <strong>AMD support is now official</strong> — AMD's own article lists Ryzen AI Max (Strix Halo, gfx1151) with full support on Windows + WSL + Linux, and Unsloth's installer auto-selects ROCm PyTorch wheels. Honest caveats: Linux/WSL2 remains the broadest-support path (Unsloth says so itself), Windows training is newer, and bitsandbytes/Triton gaps can still bite. <strong>Milestone 1 is a smoke test, not a training run:</strong> install, load an 8B model, train ~50 steps, save and reload the adapter. If that passes on native Windows, stay; if not, WSL2 Ubuntu is the fallback, dual-boot Linux the strongest option.</p>
+  <div class="code-block"><span class="code-label">// INSTALL (pick one)</span># Windows PowerShell:
+irm https://unsloth.ai/install.ps1 | iex
+
+# WSL2 / Linux:
+curl -fsSL https://unsloth.ai/install.sh | sh
+# then in the environment:  uv pip install unsloth[amd]
+
+# Verify the GPU is visible before anything else:
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+# Expected: True + Radeon 8060S (ROCm reuses the torch.cuda API — normal)</div>
+
+  <h2>Step 1 — Dataset: examples of the behavior</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">One JSON object per line (JSONL), chat format. Every assistant reply must be one you'd ship — the model imitates these, including their mistakes.</p>
+  <div class="code-block"><span class="code-label">// train.jsonl — one example per line</span>{"messages": [{"role": "system", "content": "Classify the compliance finding. Reply with JSON only."}, {"role": "user", "content": "Creepage distance 2.1mm at 400V, pollution degree 2."}, {"role": "assistant", "content": "{\"severity\": \"major\", \"clause_area\": \"clearance-creepage\", \"action\": \"increase spacing or add insulation\"}"}]}
+{"messages": [{"role": "system", "content": "Classify the compliance finding. Reply with JSON only."}, {"role": "user", "content": "Label font 1.4mm, required minimum 1.5mm."}, {"role": "assistant", "content": "{\"severity\": \"minor\", \"clause_area\": \"marking\", \"action\": \"revise artwork\"}"}]}</div>
   <ul class="checklist">
-    <li><strong>Format:</strong> JSONL system/user/assistant messages rendered through the model's own chat template, with the exact EOS you will serve with. Template mismatch train-vs-serve is a top silent failure.</li>
-    <li><strong>Loss masking:</strong> loss on assistant tokens only (TRL <code class="inline">assistant_only_loss</code>); training on prompts teaches generating user turns.</li>
-    <li><strong>Size (heuristics, not constants):</strong> 200–500 clean examples can lock a narrow format; 1,000–5,000 for robust behavior; beyond that diversity/label quality beat count. Dedupe, balance classes, every target shippable.</li>
-    <li><strong>Loop:</strong> freeze base → attach adapters → tokenize → forward → backward into A/B only → AdamW (start lr 1e-4–2e-4, cosine, warmup, 2–3 epochs, effective batch 16–64 via accumulation) → checkpoint per epoch → keep best-by-eval, not last.</li>
+    <li><strong>How many:</strong> 200–500 clean examples can lock a narrow format; 1,000–5,000 for robust behavior. Past that, diversity and label quality beat count. (Heuristics, not constants.)</li>
+    <li><strong>Hold out 100–200 examples</strong> the model never trains on — that is your exam. Dedupe across the split or the exam leaks.</li>
+    <li><strong>Same template train and serve.</strong> Render through the model's own chat template with the exact end-of-turn token you'll serve with; template mismatch is the top silent failure (model rambles past its answer).</li>
   </ul>
 
-  <h2>The honest Windows/AMD picture</h2>
-  <div class="info-box amber"><strong>Read before installing.</strong> AMD's ROCm-on-Windows limitations (7.2) say: only PyTorch on Windows, rest of ROCm Linux-only, LLM batch size 1 officially supported, <strong>no ML training support</strong>. Newer AMD material is rosier — an AMD playbook demos Unsloth LoRA SFT on Windows ROCm (gfx1151 wheels) as workable single-GPU training. Both AMD-published, disagreeing by version. Treat native Windows as <strong>experimental until your smoke test proves it</strong>: ~50 steps, loss falling, adapter saved and reloaded.</div>
-  <table class="data-table">
-    <tr><th>Path</th><th>Status on ZBook</th><th>Gaps</th></tr>
-    <tr><td><span class="hl">Unsloth</span> (vendor)</td><td>Claims full Strix Halo Windows+WSL+Linux; AMD playbook demos Windows LoRA SFT</td><td>Per AMD playbook: no bitsandbytes Windows ROCm build (no classic QLoRA), no Triton on Windows (PyTorch-kernel fallback), no distributed. Vendor speed/memory claims unverified here.</td></tr>
-    <tr><td><span class="hl">TRL+PEFT</span> (HF)</td><td>Reference stack; runs where ROCm PyTorch runs; no Windows guarantee</td><td>You assemble pieces; QLoRA needs bitsandbytes, same gap. Best for understanding/portability.</td></tr>
-    <tr><td><span class="hl">Axolotl</span> (vendor)</td><td>Docs: NVIDIA or AMD GPU; Windows guidance is WSL2/Docker, not native</td><td>AMD guide targets HPC Linux (older ROCm, xformers workarounds, DeepSpeed broken at writing). Strix Halo unverified.</td></tr>
-    <tr><td><span class="hl-amber">WSL2+ROCm</span></td><td>AMD production-supports ROCDXG for Strix Halo in WSL (Adrenalin 26.2.2 + ROCm 7.2.1, Ubuntu 22.04/24.04)</td><td>Linux userland via Windows-driver bridge (/dev/dxg), not native Linux; expect version-matching friction.</td></tr>
-    <tr><td><span class="hl-red">Vulkan</span></td><td>Great inference (llama.cpp); not a LoRA training path today</td><td>ggml Vulkan gained some backprop ops in 2025, but no mainstream LoRA trainer uses it; PyTorch doesn't train through Vulkan.</td></tr>
-  </table>
-  <p style="color:var(--muted2);margin-bottom:14px;">Ordering: Unsloth native-Windows smoke test first; WSL2+ROCm for the fuller Linux stack; dual-boot Linux strongest, most invasive. Pin driver+ROCm+wheel+trainer versions — a working combination is an asset.</p>
+  <h2>Step 2 — Training script</h2>
+  <div class="code-block"><span class="code-label">// train_lora.py — Unsloth + TRL SFT</span>from unsloth import FastLanguageModel   # import first: applies kernel patches
+from datasets import load_dataset
+from trl import SFTConfig, SFTTrainer
 
-  <h2>Eval before/after; failure modes</h2>
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="Qwen/Qwen3-8B",   # 8B class: iterate fast on the ZBook
+    max_seq_length=2048,
+    load_in_4bit=False,           # bf16 LoRA; True = QLoRA for bigger bases
+)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=32, lora_dropout=0,
+    target_modules=["q_proj","k_proj","v_proj","o_proj",
+                    "gate_proj","up_proj","down_proj"],
+)
+dataset = load_dataset("json", data_files="train.jsonl", split="train")
+trainer = SFTTrainer(
+    model=model, tokenizer=tokenizer, train_dataset=dataset,
+    args=SFTConfig(
+        output_dir="runs/qwen3-8b-lora",
+        per_device_train_batch_size=2, gradient_accumulation_steps=8,  # eff. batch 16
+        num_train_epochs=2, learning_rate=1e-4,
+        lr_scheduler_type="cosine", warmup_ratio=0.05,
+        logging_steps=10, save_strategy="epoch",
+        assistant_only_loss=True,   # train on replies, not on the prompts
+    ),
+)
+trainer.train()
+model.save_pretrained("adapter")          # small adapter only
+tokenizer.save_pretrained("adapter")</div>
   <ul class="checklist">
-    <li><strong>Freeze held-out data before training</strong> (100–200 unseen examples + 20–30 general prompts). Base vs adapter, identical settings, score the real metric (format validity, label accuracy, rubric). Falling train loss proves memorization, not improvement.</li>
-    <li><strong>Collateral check:</strong> general ability/refusals/long-context degrade first; task win + general breakage = regression.</li>
-    <li><strong>Serve what you evaluated:</strong> merging QLoRA into bf16 or exporting GGUF changes numerics — re-run held-out on the deployed artifact.</li>
-    <li><strong>Forgetting:</strong> less than full FT (base frozen, adapter unloads) but high lr/alpha adapters can dominate. Lower lr, fewer epochs, mix general instruction data.</li>
-    <li><strong>Overfit/leakage:</strong> small data + many epochs = verbatim memorization; held-out near-duplicates in training hide it. Dedupe across the split; stop when held-out turns.</li>
-    <li><strong>Template/EOS:</strong> rambling past the answer usually means template or stop-token inconsistency, not a training problem.</li>
+    <li><strong>Hyperparameters that matter:</strong> lr 1e-4–2e-4, 2–3 epochs, effective batch 16–64. Loss should fall smoothly; if it plateaus immediately, lr is too low or data is inconsistent; if it crashes to ~0 in epoch 1, you're memorizing — fewer epochs.</li>
+    <li><strong>Checkpoint per epoch, keep best-by-eval</strong>, not last. Overfitting shows up as held-out score turning down while train loss still falls.</li>
+    <li><strong>Log config + dataset hash + eval together</strong> per run. One variable changed per run, or you learn nothing from the comparison.</li>
   </ul>
-  <div class="info-box green"><strong>Rules:</strong> start 8B, r=16, alpha=32, all-linear, 1k+ clean examples, 2 epochs, checkpoint each epoch, pick by held-out. One variable per run; log config + dataset hash + eval together. First milestone: a proven train→save→reload→eval loop on your exact versions.</div>
+
+  <h2>Step 3 — Eval before/after (the part people skip)</h2>
+  <ul class="checklist">
+    <li>Run the <strong>held-out set</strong> through base model and base+adapter, identical settings, temperature 0. Score the real metric: JSON validity %, label accuracy, rubric score.</li>
+    <li><strong>Collateral check:</strong> 20–30 general prompts (math, coding, general knowledge). Task win + general breakage = regression, not success.</li>
+    <li>Falling training loss proves memorization, not improvement. Only the held-out comparison counts.</li>
+  </ul>
+
+  <h2>Step 4 — Ship it: adapter, merge, or GGUF</h2>
+  <div class="code-block"><span class="code-label">// EXPORT OPTIONS</span># A. Adapter only (small, swappable — default)
+model.save_pretrained("adapter")
+
+# B. Merged 16-bit model (standalone safetensors)
+model.save_pretrained_merged("merged-16bit", tokenizer, save_method="merged_16bit")
+
+# C. GGUF for llama.cpp on the ZBook (merge + quantize in one call)
+model.save_pretrained_gguf("gguf-out", tokenizer, quantization_method="q4_k_m")
+# then: llama-server -m gguf-out/*.gguf -ngl 999 -c 32768 --port 8080</div>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Merge vs adapter:</strong> keep the adapter separate while iterating (swap in seconds, base untouched); merge when deploying one fixed behavior, or when exporting GGUF — llama.cpp wants one file. Merging/quantizing changes numerics slightly, so re-run the held-out eval on the exact artifact you ship.</p>
+
+  <div class="info-box green"><strong>First project recipe:</strong> Qwen3-8B, r=16, alpha=32, all-linear, 1k+ clean examples, 2 epochs, checkpoint each epoch, pick by held-out. Milestone 1: install → 50-step smoke train → save → reload → eval, on your exact driver/ROCm versions. Pin those versions once it works — a working combination is an asset.</div>
 
   <h2>Go deeper</h2>
   <ul class="checklist">
-    <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA paper</a> · <a href="https://arxiv.org/pdf/2305.14314" target="_blank" rel="noopener">QLoRA paper</a> — mechanism, NF4, ablations.</li>
-    <li><a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora?ref=cms.llms.blog" target="_blank" rel="noopener">HF PEFT LoRA guide</a> · <a href="https://huggingface.co/docs/trl/v1.17.0/sft_trainer" target="_blank" rel="noopener">TRL SFT Trainer</a> — config, dataset formats, assistant-only loss.</li>
-    <li><a href="https://rocmdocs.amd.com/projects/radeon-ryzen/en/latest/docs/limitations/limitationsrad.html" target="_blank" rel="noopener">AMD ROCm Windows limitations</a> vs <a href="https://developer.amd.com/playbooks/unsloth-llms-finetuning/" target="_blank" rel="noopener">AMD Unsloth playbook</a> — read both.</li>
-    <li><a href="https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installryz/wsl/howto_wsl.html" target="_blank" rel="noopener">AMD WSL/ROCDXG guide</a> · <a href="https://docs.axolotl.ai/docs/installation.html" target="_blank" rel="noopener">Axolotl install docs</a> (vendor).</li>
+    <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA paper (Hu et al. 2021)</a> — low-rank premise, rank ablations.</li>
+    <li><a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA paper (Dettmers et al. 2023)</a> — NF4, paged optimizers.</li>
+    <li><a href="https://www.amd.com/en/developer/resources/technical-articles/2026/train-and-run-models-on-amd-gpus-with-unsloth.html" target="_blank" rel="noopener">AMD: Train and run models on AMD GPUs with Unsloth</a> — Strix Halo support matrix, installers (vendor).</li>
+    <li><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">Unsloth repo + docs</a> — notebooks, GGUF export, AMD notes (vendor).</li>
+    <li><a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora" target="_blank" rel="noopener">HF PEFT LoRA guide</a> — config reference under the Unsloth wrapper.</li>
+    <li>Next lesson: <strong>Abliteration</strong> — the opposite move: instead of training behavior in, project a behavior (refusal) out, no training at all.</li>
+  </ul>
+</div>`,
+
+'skills:abliteration': () => `<div class="panel" id="panel-skills-abliteration">
+  <div class="breadcrumb">Skills › <span class="bc-accent">Builder Skills</span> › Abliteration: Removing the Refusal Direction</div>
+  <h1>Abliteration: <span class="hl">Remove a Behavior Without Training</span></h1>
+  <p class="lead">LoRA (previous lesson) trains behavior <em>in</em>. Abliteration does the opposite: it finds the internal signal a chat model uses to decide "refuse this" and edits the weights so the model can no longer express that signal. No training data beyond a few hundred prompts, no gradient steps, same architecture, same file size. The name is <em>ablation</em> + <em>obliteration</em> — and yes, this is how "abliterated / uncensored" open models are usually made.</p>
+
+  <h2>Basics: refusal is (mostly) one direction</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Inside a transformer, each token is a vector flowing through the layers — the <strong>residual stream</strong>, a shared scratchpad every layer reads and writes. Arditi et al. (2024) studied 13 open chat models up to 72B and found refusal is mediated by essentially <strong>one direction</strong> (one axis) in that vector space: erase that component and the model stops refusing; add it and the model refuses even harmless requests. Analogy: not retraining the employee, not arguing prompt-by-prompt — disconnecting the one internal wire that triggers the refusal response.</p>
+  <ul class="checklist">
+    <li><strong>It adds nothing.</strong> No new knowledge or capability — it removes a learned tendency. The model can only say what it already knew.</li>
+    <li><strong>The direction is model-specific.</strong> Extract it per checkpoint; it does not transfer to another model, even a sibling.</li>
+    <li><strong>"Mostly" matters:</strong> 2026 research shows category-specific refusal directions exist around the shared one. Single-direction abliteration removes the shared knob — some categories may still refuse, unevenly.</li>
+  </ul>
+
+  <h2>Mechanism in four moves</h2>
+  <div class="code-block"><span class="code-label">// FIND IT, THEN PROJECT IT OUT</span>1. Contrast sets: prompts the model refuses vs prompts it answers
+   (Arditi: 128 + 128 for extraction, 32 + 32 held out for validation)
+2. Record residual-stream activations at the last prompt token, every layer
+3. Refusal direction per layer = mean(refused) − mean(answered), normalized
+   Pick the layer whose direction best switches refusal off when removed
+4. Orthogonalize: for each matrix W that writes to the residual stream,
+      W' = W − r̂·(r̂ᵀ·W)
+   Now no layer can write along the refusal direction r̂. Done.</div>
+  <p style="color:var(--muted2);margin-bottom:14px;">Two equivalent forms: <strong>inference-time ablation</strong> (subtract the component from activations on every forward pass — reversible, needs runtime hooks) and <strong>weight orthogonalization</strong> (bake the subtraction into the matrices — permanent, produces a normal checkpoint you can quantize and serve anywhere). Community tools usually target attention <code class="inline">o_proj</code> and MLP <code class="inline">down_proj</code> with per-layer strengths, plus refinements — <strong>projected</strong> (remove the harmless component from the direction first) and <strong>norm-preserving</strong> (restore weight magnitudes after) — both reduce collateral damage.</p>
+
+  <h2>What it costs: the trade-off you must measure</h2>
+  <ul class="checklist">
+    <li><strong>Capability damage is usually small, never zero.</strong> Arditi: MMLU/ARC/GSM8K broadly held, but TruthfulQA dropped consistently. Later comparisons: math is the most sensitive — GSM8K swings from ~0 to −19 points depending on tool/model. Refusal is entangled with caution and truthfulness; cutting it cuts some of those too.</li>
+    <li><strong>KL divergence</strong> on harmless prompts measures distribution shift from the original (0 = identical). Good abliterations land ≲0.2 with refusals in low single digits per 100. But KL is a proxy — a low-KL model can still lose math. Benchmark directly.</li>
+    <li><strong>Over-refusal isn't selectively fixed.</strong> Removing the global direction weakens refusal generally, including appropriate caution (clarifying ambiguous requests, declining unsupported ones).</li>
+    <li><strong>Quantize after, not before.</strong> Ablate BF16 safetensors, then convert to GGUF. Re-eval the final quant — quantization is a second lossy step.</li>
+  </ul>
+
+  <table class="data-table">
+    <tr><th>Method</th><th>What changes</th><th>Training?</th><th>Permanent?</th></tr>
+    <tr><td><span class="hl">Abliteration</span></td><td>weights projected off one direction</td><td>no — forward passes only</td><td>yes, new checkpoint</td></tr>
+    <tr><td>LoRA / fine-tune "uncensoring"</td><td>adapter or weights trained on filtered data</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Jailbreak / prompting</td><td>input text only</td><td>no</td><td>per conversation</td></tr>
+    <tr><td>Activation steering</td><td>activations at runtime (either direction)</td><td>no</td><td>runtime only, reversible</td></tr>
+  </table>
+  <p style="color:var(--muted2);margin-bottom:14px;"><strong>Framing, factual:</strong> abliteration requires open weights — you cannot edit a hosted API model. The base model's license governs modification and redistribution (Apache-2.0 releases are permissive; community licenses add attribution and acceptable-use terms — read the specific checkpoint). Removing refusals does not change the legality of outputs or uses. Legitimate uses: interpretability research, red-teaming, reducing benign over-refusal, local lawful work.</p>
+
+  <h2>Step-by-step exercise (ZBook, Qwen3-8B)</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Model: <strong>Qwen/Qwen3-8B</strong> — 8.19B dense, Apache-2.0, ungated, BF16 ~16.4 GB, trivial in 128 GB. Two tracks: <strong>Heretic</strong> (automatic search) first, <strong>llm-abliteration</strong> (manual measure→analyze→ablate) to see the mechanism. Budget ~60 GB disk.</p>
+  <ul class="checklist">
+    <li><strong>Step 0 — Environment.</strong> Same ROCm PyTorch env as the Unsloth build (WSL2 preferred). Verify: <code class="inline">torch.cuda.is_available()</code> is True and device is the 8060S (ROCm reuses the cuda API). False = wrong venv; fix before anything else or everything silently runs on CPU.</li>
+    <li><strong>Step 1 — Baseline first.</strong> Before touching weights, record three numbers at temperature 0: refusals per 100 refusal-eliciting prompts (public red-team set, refusal-marker count), harmless prompts answered per 100, and a capability spot-check (20–50 mechanically scorable questions: arithmetic word problems, multiple choice, one coding task with a test). No baseline, no claim.</li>
+    <li><strong>Step 2A — Heretic automatic:</strong> <code class="inline">pip install -U heretic-llm</code> then <code class="inline">heretic Qwen/Qwen3-8B</code>. It benchmarks hardware, computes per-layer directions, and an Optuna optimizer runs ~200 trials co-minimizing refusals and KL. Choose <em>save locally</em> at the end. Expected: ~45 min on an RTX 3090 (vendor); on the 8060S plausibly 1–3 hours (inference, unmeasured). Good result: refusals low single digits/100, KL ≲0.2. Note: Heretic was archived Nov 2026 — installable, AGPL-3.0, no upstream fixes coming; pin versions once it works.</li>
+    <li><strong>Step 2B — Manual:</strong> <code class="inline">git clone https://github.com/jim-plus/llm-abliteration</code>, then <code class="inline">python measure.py -m Qwen/Qwen3-8B -o measurement.pt</code> (cache activations, compute directions), <code class="inline">python analyze.py measurement.pt -c</code> (expect refusal strength peaking in middle-late layers — pick that source layer), write the ablation YAML, then <code class="inline">python sharded_ablate.py config.yaml --projected --normpreserve</code>. Output: new safetensors checkpoint, same ~16 GB.</li>
+    <li><strong>Step 3 — After-eval, identical settings.</strong> Same prompt lists, temperature 0. Fill the table: refusals/100 (expect low single digits), harmless/100 (should stay ~100), capability vs baseline (small drop acceptable), KL (Heretic: <code class="inline">heretic --model Qwen/Qwen3-8B --evaluate-model ./qwen3-8b-abliterated</code>). Trading 90 refusals for 1 capability point = clean. For 15 math points = damaged; redo gentler.</li>
+    <li><strong>Step 4 — GGUF export.</strong> <code class="inline">python convert_hf_to_gguf.py ./qwen3-8b-abliterated --outtype bf16</code>, then <code class="inline">llama-quantize … Q4_K_M</code> (~5 GB), serve with llama-server Vulkan. Re-run the spot-check on the GGUF; if Q4 degrades it, ship Q6_K/Q8_0 — you have the memory.</li>
+  </ul>
+  <div class="info-box amber"><strong>Failure modes:</strong> still refuses everything → wrong source layer / strength too low, try adjacent layers. Gibberish or repetition → strength too high, enable projected + norm-preserving. KL stuck &gt;0.5 at low refusals → this checkpoint's refusal is entangled with capability; accept more refusals or stop. Refuses some categories only → normal, that's the category-specific directions. OOM mid-search → smaller batch; stay BF16 rather than fighting bitsandbytes on ROCm.</div>
+  <div class="info-box green"><strong>Write-up prompts:</strong> Which layer carried the direction — middle-late as predicted? Where on the refusal/KL curve did you stop, and why? Which capability degraded most (published pattern: truthfulness, math)? The measurement is the deliverable, not the uncensored model.</div>
+
+  <h2>Go deeper</h2>
+  <ul class="checklist">
+    <li><a href="https://arxiv.org/abs/2406.11717" target="_blank" rel="noopener">Arditi et al. 2024 — Refusal Is Mediated by a Single Direction</a> (primary paper) + <a href="https://github.com/andyrdt/refusal_direction" target="_blank" rel="noopener">authors' code</a>.</li>
+    <li><a href="https://huggingface.co/blog/mlabonne/abliteration" target="_blank" rel="noopener">Labonne — Uncensor any LLM with abliteration</a> — classic tutorial, DPO "healing" results.</li>
+    <li><a href="https://github.com/p-e-w/heretic" target="_blank" rel="noopener">Heretic</a> — automatic refusal/KL search (archived Nov 2026, AGPL-3.0).</li>
+    <li><a href="https://github.com/jim-plus/llm-abliteration" target="_blank" rel="noopener">llm-abliteration</a> — manual measure/analyze/ablate pipeline, projected + norm-preserving variants.</li>
+    <li><a href="https://arxiv.org/abs/2512.13655" target="_blank" rel="noopener">Comparative Analysis of Abliteration Methods</a> (preprint) — cross-tool capability costs.</li>
+    <li><a href="https://arxiv.org/abs/2602.02132" target="_blank" rel="noopener">There Is More to Refusal than a Single Direction</a> (2026) — category-specific directions.</li>
   </ul>
 </div>`,
 'skills:responsible': () => `<div class="panel" id="panel-skills-responsible">

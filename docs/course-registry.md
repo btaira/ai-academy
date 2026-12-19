@@ -3,7 +3,7 @@
 Generated from the COURSE data in src/ai-academy.html. Regenerate with
 `node scripts/build-stats.js --write-registry` after changing the course catalog.
 
-12 available courses · 186 modules.
+12 available courses · 187 modules.
 
 ## llm — LLM Fundamentals (19 modules)
 **Metadata accent:** #F472B6 · **Class:** ca-llm
@@ -91,7 +91,7 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Training | quiz | Knowledge Check |
 | Training | cheatsheet | Quick Reference |
 
-## skills — AI Skills Training (19 modules)
+## skills — AI Skills Training (20 modules)
 **Metadata accent:** #4EEEA8 · **Class:** ca-skills
 
 | Section | Module ID | Title |
@@ -104,7 +104,8 @@ Generated from the COURSE data in src/ai-academy.html. Regenerate with
 | Builder Skills | workflows | Workflow Automation |
 | Builder Skills | rag | RAG Fundamentals |
 | Builder Skills | finetuning | Fine-Tuning Basics |
-| Builder Skills | lora | Hands-on LoRA on Your ZBook |
+| Builder Skills | lora | What LoRA Is + Unsloth Build-Out |
+| Builder Skills | abliteration | Abliteration: Removing Refusal |
 | Professional Skills | responsible | Responsible AI Use |
 | Professional Skills | collab | Human-AI Collaboration |
 | Professional Skills | cost | Cost & Token Economics |
