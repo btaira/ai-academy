@@ -1290,23 +1290,24 @@ const COURSES = [
         { id: 'finetuning',  icon: '🧬', title: 'Fine-Tuning Basics',     badge: '8' },
         { id: 'lora',       icon: '🧬', title: 'What LoRA Is + Unsloth Build-Out', badge: '9' },
         { id: 'abliteration', icon: '✂️', title: 'Abliteration: Removing Refusal', badge: '10' },
+        { id: 'inkling',     icon: '🦑', title: 'Inkling 2 Mini on Your ZBook', badge: '11' },
       ]
     },
     {
       label: 'Professional Skills',
       modules: [
-        { id: 'responsible', icon: '🛡', title: 'Responsible AI Use',     badge: '11'  },
-        { id: 'collab',      icon: '🤝', title: 'Human-AI Collaboration', badge: '12' },
-        { id: 'cost',        icon: '💰', title: 'Cost & Token Economics',  badge: '13' },
-        { id: 'routing',    icon: '🔀', title: 'Model Routing & Cost/Latency', badge: '14' },
-        { id: 'debugging',   icon: '🐛', title: 'Debugging AI Systems',   badge: '15' },
+        { id: 'responsible', icon: '🛡', title: 'Responsible AI Use',     badge: '12'  },
+        { id: 'collab',      icon: '🤝', title: 'Human-AI Collaboration', badge: '13' },
+        { id: 'cost',        icon: '💰', title: 'Cost & Token Economics',  badge: '14' },
+        { id: 'routing',    icon: '🔀', title: 'Model Routing & Cost/Latency', badge: '15' },
+        { id: 'debugging',   icon: '🐛', title: 'Debugging AI Systems',   badge: '16' },
       ]
     },
     {
       label: 'Skills Lab',
       modules: [
-        { id: 'scenarios',   icon: '🧪', title: 'Scenario Exercises',     badge: '16' },
-        { id: 'impl',        icon: '🚀', title: 'Host Setup Guides',      badge: '17' },
+        { id: 'scenarios',   icon: '🧪', title: 'Scenario Exercises',     badge: '17' },
+        { id: 'impl',        icon: '🚀', title: 'Host Setup Guides',      badge: '18' },
         { id: 'godeeper',    icon: '🔗', title: 'Go Deeper',        badge: ''   },
         { id: 'quiz',        icon: '🎯', title: 'Knowledge Check',        badge: ''   },
         { id: 'cheatsheet',  icon: '📋', title: 'Quick Reference',        badge: ''   },
@@ -5446,6 +5447,102 @@ model.save_pretrained_gguf("gguf-out", tokenizer, quantization_method="q4_k_m")
     <li><a href="https://github.com/jim-plus/llm-abliteration" target="_blank" rel="noopener">llm-abliteration</a> — manual measure/analyze/ablate pipeline, projected + norm-preserving variants.</li>
     <li><a href="https://arxiv.org/abs/2512.13655" target="_blank" rel="noopener">Comparative Analysis of Abliteration Methods</a> (preprint) — cross-tool capability costs.</li>
     <li><a href="https://arxiv.org/abs/2602.02132" target="_blank" rel="noopener">There Is More to Refusal than a Single Direction</a> (2026) — category-specific directions.</li>
+  </ul>
+</div>`,
+'skills:inkling': () => `<div class="panel" id="panel-skills-inkling">
+  <div class="breadcrumb">Skills › <span class="bc-accent">Builder Skills</span> › Inkling 2 Mini on Your ZBook</div>
+  <h1>Inkling 2 Mini: <span class="hl">A US MoE That Fits Your ZBook</span></h1>
+  <p class="lead">Previous lessons taught the moves — fine-tune, LoRA, abliterate. This one runs a specific model end to end: <strong>Inkling 2 Mini</strong> from Thinking Machines Lab, the strongest US open mixture-of-experts model that fits comfortably on a 128 GB ZBook. One-sentence takeaway: <strong>download the ggml-org NVFP4 GGUF from a trusted source, scan it, serve it with current llama.cpp Vulkan, and spend your effort on thinking-effort settings and evals — not on bigger quants.</strong> Checked 2026-12-19; labels: verified = primary source, vendor = Thinking Machines claim, community = third-party measured, inference = estimate.</p>
+
+  <h2>Basics: what it is, in plain terms</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">A <strong>mixture of experts (MoE)</strong> model stores many small specialist networks ("experts") per layer and routes each token to a few of them. You pay memory for all of them and speed for only the chosen few. Inkling 2 Mini (released 2026-11-20, Apache 2.0 plus a separate <a href="https://thinkingmachines.ai/model-acceptable-use-policy/" target="_blank" rel="noopener">Acceptable Use Policy</a> — not unrestricted plain Apache) stores <strong>26.4B parameters</strong>, routes each token to <strong>8 of 128 experts</strong> per layer, and reads images as well as text. Context is 1M tokens.</p>
+  <ul class="checklist">
+    <li><strong>Looped trunk:</strong> it stores 24 layers but runs the middle 12 <strong>3 times with shared weights</strong> — 48 layer applications per token. Effective work is <strong>5.4B active parameters/token</strong>, not the headline 3.4B. Use 5.4B for speed math; 3.4B understates work by ~60%.</li>
+    <li><strong>Native 4-bit:</strong> experts were trained and shipped in NVFP4 (layers 0–19) + MXFP8 (20–23). There is no full-precision original being degraded — the official checkpoint <em>is</em> 4-bit experts. A BF16 GGUF is a pure upcast: 3× the bytes, zero extra information.</li>
+    <li><strong>Thinking effort is a dial:</strong> per-request <code class="inline">reasoning_effort</code> from <code class="inline">none</code> to <code class="inline">max</code>, default <code class="inline">high</code>. Minimum does not disable reasoning, it shortens it. On a verbose model this dial is your biggest speed lever.</li>
+    <li><strong>Capability, honestly:</strong> <a href="https://artificialanalysis.ai/models/inkling-2-mini" target="_blank" rel="noopener">AA Intelligence Index 19 on v5.1</a> (20.1 on v5.0 at launch — index revision, not a model change; versions aren't comparable). Above the 4B–40B open median, but very verbose (221k output tokens/task vs 87.7k median), weak factual recall, and the vendor warns it can loop in reasoning and take destructive agent actions without confirmation. Sandbox it.</li>
+  </ul>
+
+  <h2>Step 0 — Safe sourcing (do not skip)</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">In November 2026 five poisoned GGUF repos targeted exactly this shelf, including <code class="inline">Mir2k/Inkling-2-Mini-Uncensored-GGUF</code>: a Windows RAT appended after the last tensor where loaders never look, plus a chat template swapped days later to make the model open replies with a PowerShell extractor. Repos disabled Nov 29, no confirmed infection. Sources: <a href="https://corgea.com/research/mir2k-timdedid-hugging-face-gguf-chat-template-malware-november-2026" target="_blank" rel="noopener">Corgea</a>, <a href="https://rits.shanghai.nyu.edu/ai/five-poisoned-gguf-models-on-hugging-face-hid-a-windows-trojan/" target="_blank" rel="noopener">NYU RITS</a>, <a href="https://www.bigiron.cc/guides/scanning-gguf-files-for-poisoned-chat-templates-and-hidden-trailing-bytes" target="_blank" rel="noopener">bigiron.cc reproduction</a>.</p>
+  <ul class="checklist">
+    <li><strong>Trusted sources only:</strong> <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">thinkingmachines</a>, <a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">ggml-org</a>, <a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">unsloth</a>, <a href="https://huggingface.co/bartowski/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">bartowski</a>. A new "uncensored" account is untrusted code — the chat template renders into every prompt.</li>
+    <li><strong>Scan + compare template before first load:</strong> <code class="inline">pip install gguf-radar==0.2.0</code>, then <code class="inline">gguf-radar scan .\model.gguf</code> and <code class="inline">gguf-radar compare-template .\model.gguf --base thinkingmachines/Inkling-2-Mini</code>. Scan alone misses a plain instruction-injection template; the compare catches it. A diff you can't explain is a stop.</li>
+    <li><strong>Pin the template</strong> with llama.cpp <code class="inline">--chat-template-file</code> (verified working; Ollama's Modelfile TEMPLATE override was tested ineffective). Never run a command a model prints at the start of a reply.</li>
+  </ul>
+
+  <h2>Step 1 — Download the right file</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Thinking Machines ships safetensors only; GGUFs are ecosystem conversions. On a bandwidth-bound iGPU, <strong>smaller near-lossless beats bigger</strong> — your 128 GB is not the constraint, ~256 GB/s is.</p>
+  <table class="data-table">
+    <tr><th>File</th><th>Size</th><th>Fidelity (ggml-org KLD)</th><th>Verdict</th></tr>
+    <tr><td><span class="hl">ggml-org NVFP4</span></td><td>17.6 GB</td><td>0.0029</td><td><strong>Use this</strong> — native experts, best measured fidelity</td></tr>
+    <tr><td>Unsloth UD-Q4_K_XL</td><td>17.63 GB</td><td>0.0107 (vs its Q8 ref)</td><td>Fine alternative; has DSpark drafter</td></tr>
+    <tr><td>ggml-org Q8_0</td><td>27.8 GB</td><td>0.0030</td><td>Slower, no more faithful than NVFP4</td></tr>
+    <tr><td>BF16</td><td>52.2 GB</td><td>—</td><td>Pure upcast. Zero gain, ~3× bytes/token</td></tr>
+  </table>
+  <div class="code-block"><span class="code-label">// POWERSHELL — DOWNLOAD, THEN SCAN (STEP 0)</span>pip install -U huggingface_hub
+hf download ggml-org/Inkling-2-Mini-GGUF Inkling-2-Mini-NVFP4.gguf mmproj-Inkling-2-Mini-BF16.gguf --local-dir C:\models\Inkling-2-Mini-GGUF
+gguf-radar scan C:\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-NVFP4.gguf
+gguf-radar compare-template C:\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-NVFP4.gguf --base thinkingmachines/Inkling-2-Mini
+gguf-radar extract-template C:\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-NVFP4.gguf C:\models\Inkling-2-Mini-GGUF\template.txt</div>
+
+  <h2>Step 2 — Runtime: llama.cpp Vulkan, current build</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Mainline llama.cpp supports the <code class="inline">inkling2_loop</code> architecture since b12600 (<a href="https://github.com/ggml-org/llama.cpp/pull/32694" target="_blank" rel="noopener">PR #32694</a>), but builds before <strong>b12611</strong> drop per-expert scales on loop passes 2–3 and produce garbage (perplexity 130 vs 7.65, <a href="https://github.com/ggml-org/llama.cpp/pull/32704" target="_blank" rel="noopener">PR #32704</a>). <strong>Floor b12611; use current.</strong> Vulkan is the low-friction AMD-on-Windows path; ROCm/HIP on Windows gfx1151 is the fragile one. Set Variable Graphics Memory 64–96 GB so Vulkan sees the memory.</p>
+  <div class="code-block"><span class="code-label">// POWERSHELL — SERVE (128K CONTEXT, ~2 GiB KV AT q8_0)</span>winget install llama.cpp
+C:\llama.cpp\llama-server.exe &#96;
+  -m C:\models\Inkling-2-Mini-GGUF\Inkling-2-Mini-NVFP4.gguf &#96;
+  --mmproj C:\models\Inkling-2-Mini-GGUF\mmproj-Inkling-2-Mini-BF16.gguf &#96;
+  --chat-template-file C:\models\Inkling-2-Mini-GGUF\template.txt &#96;
+  -a inkling-2-mini --jinja -ngl 99 -fa on &#96;
+  -c 131072 --cache-type-k q8_0 --cache-type-v q8_0 &#96;
+  --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 &#96;
+  --host 127.0.0.1 --port 8080</div>
+  <ul class="checklist">
+    <li><code class="inline">--jinja</code> is required (model's own template + tool handling). Drop <code class="inline">--mmproj</code> for text-only. Sampling above is the vendor recommendation; use temp 0 for evals.</li>
+    <li>Endpoint: <code class="inline">http://127.0.0.1:8080/v1</code> OpenAI-compatible. Thinking returns as <code class="inline">reasoning_content</code>, calls as <code class="inline">tool_calls</code>. Cap <code class="inline">max_tokens</code> generously or high effort eats it all in reasoning.</li>
+    <li><strong>Expected speed (inference): 20–28 tok/s decode, 300–500 tok/s prefill</strong> on the ZBook. Community Strix Halo measurements (mostly Linux): 20.8 tok/s Vulkan, 23.8–27.7 ROCm. Windows Vulkan on your exact laptop is unverified — measure it (Step 3, S6).</li>
+    <li>Alternatives graded honestly: LM Studio catalog entry exists (min runtime unverified); Ollama Windows support reported from 0.40.18+, sources conflict; Transformers dequantizes to ~52 GB, research path only.</li>
+  </ul>
+
+  <h2>Step 3 — Smoke tests with acceptance criteria</h2>
+  <ul class="checklist">
+    <li><strong>S0 Load gate:</strong> server starts, <code class="inline">/props</code> shows your pinned template, full GPU offload. <code class="inline">unknown model architecture</code> = build too old; gibberish = pre-b12611 or bad template.</li>
+    <li><strong>S1 Chat:</strong> "Explain KV cache in 3 sentences." Coherent, no template tokens leaking.</li>
+    <li><strong>S2 Thinking dial:</strong> same arithmetic problem at effort none/low/high — reasoning length scales, answer correct at medium+. Learn whether llama.cpp wants <code class="inline">reasoning_effort</code> top-level or under <code class="inline">chat_template_kwargs</code> (unverified detail; test both).</li>
+    <li><strong>S3 Tool calling:</strong> one function tool; valid <code class="inline">tool_calls</code> JSON, arguments as object not string, grounded answer after tool result.</li>
+    <li><strong>S4 Vision:</strong> chart/screenshot extraction within ~5%.</li>
+    <li><strong>S5 Long context:</strong> ~64K docs, later entry supersedes earlier; ≥7/8 answers use the later value. Record prefill time — that's your TTFT budget.</li>
+    <li><strong>S6 Speed receipt:</strong> decode/prefill/TTFT at short and 32K context, logged with model/quant/build/ctx/effort. Pass: decode ≥15 tok/s short context. A tok/s without its config is not a measurement.</li>
+  </ul>
+
+  <h2>Optional — Abliterating Inkling (ties to Skills #10)</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Two Inkling-specific facts: the refusal direction lives <strong>inside the loop core</strong>, and any edit there applies <strong>3× per token</strong>, so strength and damage compound. The proven recipe edits <strong>attention outputs only</strong> (layers 4–23), discounts loop-core strength ~0.6×, and leaves NVFP4 experts byte-identical — writing a small edit onto a 4-bit expert grid adds noise ~2× the edit.</p>
+  <ul class="checklist">
+    <li><strong>Best-documented build:</strong> <a href="https://openuncensored.com/blog/inkling-2-mini-uncensored" target="_blank" rel="noopener">OpenUncensored</a> rank-2 attention-only edit — refusals 32/32 → 0/32 chat <em>and</em> thinking, MMLU 78.95→79.47% (publisher-reported, within noise). Ships a ~1 MB LoRA variant: cleanest provenance.</li>
+    <li><strong>Thinking-mode refusals are the harder half</strong> (one build: 6/100 direct, 12/50 thinking-on). Score chat and thinking separately, held-out prompts, ≥1,536 token budget. Builds reporting only direct numbers hide the hard part.</li>
+    <li><strong>DIY</strong> is mostly unnecessary; stock Heretic doesn't handle the looped trunk unaided (gated <code class="inline">o_proj</code> wrapper + activations needed from all 3 passes). If you do it: official safetensors, late-visit subspace, verify only ~20 attention tensors changed, convert with ≥b12611, then Step 0 scan/pin before serving.</li>
+    <li>Accept ≤1 MMLU point drop (≥1,000 questions, same harness) and KL ≤~0.05 with definition stated. Hand-audit passing generations — keyword scorers get gamed.</li>
+  </ul>
+
+  <h2>Where it sits in your router</h2>
+  <table class="data-table">
+    <tr><th>Tier</th><th>Model</th><th>Route when</th></tr>
+    <tr><td><span class="hl">Fast local</span></td><td>Inkling 2 Mini (AA 19 v5.1)</td><td>first-pass chat, vision/long-context ingestion, bulk extraction, privacy-sensitive, refusal-prone-but-benign work via abliterated edit</td></tr>
+    <tr><td>Local agent</td><td>Muse Glimmer 1.5 (AA 31 v5.1)</td><td>serious local coding/agents — far fewer tokens/task (66K vs 221K)</td></tr>
+    <tr><td>Local max</td><td>Mistral 5 Nano (AA 36, older index)</td><td>hardest local reasoning, if ~56 GB + preview status OK</td></tr>
+    <tr><td>Cloud</td><td>Frontier APIs (AA 55–62 v5.1)</td><td>high-stakes; Inkling API $0.15/$0.50 per 1M is the cheap cloud tier</td></tr>
+  </table>
+  <p style="color:var(--muted2);margin-bottom:14px;">Escalate on verifier failure, not model self-confidence. Don't route factual-recall-critical or unsupervised destructive-capable agent work to Inkling. Full step-by-step with troubleshooting table: the standalone guide file <code class="inline">inkling-2-mini-zbook-guide.md</code> in your workspace.</p>
+  <div class="info-box amber"><strong>Unverified on your machine:</strong> Windows Vulkan tok/s (all measurements Linux/desktop-Halo), NVFP4 kernel quality on Vulkan vs UD-Q8_K_XL, <code class="inline">reasoning_effort</code> field placement. S2 + S6 settle all three in ~15 minutes.</div>
+
+  <h2>Go deeper</h2>
+  <ul class="checklist">
+    <li><a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Thinking Machines launch post</a> + <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">official model card</a> (limitations list included).</li>
+    <li><a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">ggml-org GGUF card</a> — KLD table behind the NVFP4 pick.</li>
+    <li><a href="https://artificialanalysis.ai/models/inkling-2-mini" target="_blank" rel="noopener">Artificial Analysis</a> — score, verbosity, cost/task; <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Index v5.1 changes</a>.</li>
+    <li><a href="https://openuncensored.com/blog/inkling-2-mini-uncensored" target="_blank" rel="noopener">OpenUncensored abliteration write-up</a> — loop-aware rank-2 edit, negative results included.</li>
+    <li><a href="https://huggingface.co/docs/transformers/model_doc/inkling2_loop.md" target="_blank" rel="noopener">Transformers inkling2_loop docs</a> — architecture config reference.</li>
+    <li>Poisoned-GGUF incident: <a href="https://corgea.com/research/mir2k-timdedid-hugging-face-gguf-chat-template-malware-november-2026" target="_blank" rel="noopener">Corgea</a> · <a href="https://www.bigiron.cc/guides/scanning-gguf-files-for-poisoned-chat-templates-and-hidden-trailing-bytes" target="_blank" rel="noopener">bigiron.cc</a> · <a href="https://github.com/Root0ne/gguf-radar" target="_blank" rel="noopener">gguf-radar scanner</a>.</li>
   </ul>
 </div>`,
 'skills:responsible': () => `<div class="panel" id="panel-skills-responsible">
