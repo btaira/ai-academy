@@ -70,6 +70,7 @@ body {
   line-height: 1.65;
   display: flex;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -185,6 +186,7 @@ body {
 /* Nav list */
 .nav-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 6px 0;
 }
@@ -877,10 +879,38 @@ code.inline {
 .ca-learn  { --accent: #F43F5E; --accent-dim: rgba(244,63,94,0.10); --accent-glow: rgba(244,63,94,0.20); }
 
 @media (max-width: 740px) {
-  #sidebar { width: 210px; min-width: 210px; }
   .panel { padding: 18px 16px 40px; }
   h1 { font-size: 22px; }
   .vendor-row { grid-template-columns: 1fr 1fr; }
+}
+/* Compact sidebar stack on iPad / short screens: reclaim height for lessons */
+#nav-toggle, #nav-close, #nav-scrim { display: none; }
+@media (max-width: 1180px), (max-height: 760px) {
+  .course-progress-list { display: none; }
+  .course-pills .pills-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .course-pills .pills-row::-webkit-scrollbar { display: none; }
+  .course-pill { flex-shrink: 0; }
+  .papers-pills .course-pills-label { display: none; }
+  .sidebar-header { padding: 12px 18px 10px; }
+}
+@media (max-height: 520px) { .sidebar-footer, .academy-sub { display: none; } }
+/* Drawer on iPad portrait and smaller */
+@media (max-width: 1024px) {
+  #sidebar { position: fixed; inset: 0 auto 0 0; width: min(300px, 85vw); min-width: 0;
+             z-index: 40; transform: translateX(-105%); visibility: hidden;
+             transition: transform .25s, visibility .25s;
+             box-shadow: 0 0 40px rgba(31,41,55,.25); }
+  #sidebar.open { transform: none; visibility: visible; }
+  #nav-scrim { display: block; position: fixed; inset: 0; z-index: 30;
+               background: rgba(31,41,55,.45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #nav-scrim.open { opacity: 1; pointer-events: auto; }
+  #nav-toggle { display: inline-flex; align-items: center; justify-content: center;
+                width: 44px; height: 44px; margin-left: -12px; background: none; border: none;
+                font-size: 20px; color: var(--text); cursor: pointer; flex-shrink: 0; }
+  #nav-close { display: block; float: right; background: none; border: none;
+               font-size: 18px; color: var(--muted); cursor: pointer; padding: 4px; }
+  .nav-item { padding: 11px 18px; }
+  .topbar { padding: 0 16px; }
 }
 </style>
 </head>
@@ -889,6 +919,7 @@ code.inline {
 <!-- ╔══════════════════════════ SIDEBAR ══════════════════════════╗ -->
 <nav id="sidebar">
   <div class="sidebar-header">
+    <button id="nav-close" aria-label="Close course menu">✕</button>
     <div class="academy-wordmark">
       <div class="mark" id="academy-mark">⬡</div>
       AI Engineering Academy
@@ -924,11 +955,13 @@ code.inline {
     <div class="course-progress-list" id="mini-prog-list"></div>
   </div>
 </nav>
+<div id="nav-scrim"></div>
 
 <!-- ╔══════════════════════════ MAIN ══════════════════════════╗ -->
 <main id="main">
   <div class="topbar">
     <div class="topbar-left">
+      <button id="nav-toggle" aria-label="Open course menu" aria-controls="sidebar" aria-expanded="false">☰</button>
       <span class="topbar-course-badge" id="topbar-course-badge" style="background:var(--accent-dim);color:var(--accent);">HOME</span>
       <span class="topbar-title" id="topbar-title">AI Engineering Academy</span>
     </div>
@@ -1395,21 +1428,22 @@ const COURSES = [
       modules: [
         { id: 'multiagent', icon: '🕸', title: 'Multi-Agent Systems', badge: '7' },
         { id: 'frameworks', icon: '🏗', title: 'Frameworks & SDKs',   badge: '8' },
-        { id: 'safety',     icon: '🛡', title: 'Safety & Alignment',  badge: '9' },
+        { id: 'graph',      icon: '🕸', title: 'Graph Engineering & Loop Detection', badge: '9' },
+        { id: 'safety',     icon: '🛡', title: 'Safety & Alignment',  badge: '10' },
       ]
     },
     {
       label: 'In Practice',
       modules: [
-        { id: 'eval',       icon: '📊', title: 'Evals & Observability', badge: '10' },
-        { id: 'patterns',   icon: '📐', title: 'Design Patterns',       badge: '11' },
-        { id: 'vendors2',   icon: '🏢', title: 'Vendor Landscape',      badge: '12' },
+        { id: 'eval',       icon: '📊', title: 'Evals & Observability', badge: '11' },
+        { id: 'patterns',   icon: '📐', title: 'Design Patterns',       badge: '12' },
+        { id: 'vendors2',   icon: '🏢', title: 'Vendor Landscape',      badge: '13' },
       ]
     },
     {
       label: 'Implementation',
       modules: [
-        { id: 'impl', icon: '🚀', title: 'Host Setup Guides', badge: '13' },
+        { id: 'impl', icon: '🚀', title: 'Host Setup Guides', badge: '14' },
       ]
     },
     {
@@ -3670,6 +3704,72 @@ print(result.final_output)</div>
   </div>
 </div>`,
 
+'agents:graph': () => `<div class="panel" id="panel-agents-graph">
+  <div class="breadcrumb">Agents › <span class="bc-accent">Advanced Patterns</span> › Graph Engineering &amp; Loop Detection</div>
+  <h1>Graph Engineering <span class="hl">&amp; Loop Detection</span></h1>
+  <p class="lead">A free-form agent loop puts control flow inside the model. Graph engineering moves it into code: nodes, edges, typed state, bounded cycles — so you can see, checkpoint, and stop what the agent is doing.</p>
+
+  <h2>Loop vs graph</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">In a ReAct loop the model decides every next step; the harness only dispatches tools. That is flexible for open-ended exploration and opaque for everything else. A graph (LangGraph is the reference implementation) makes the stages explicit: each <strong>node</strong> is a function from state to a state delta, each <strong>edge</strong> is an allowed transition, and conditional edges route on state. Cycles are first-class — that is what separates an agent graph from a DAG workflow engine. Decision rule: unknown path → loop; known stages, gates, or retries → graph; most production systems are hybrid, a graph on the outside with an agent-loop node inside.</p>
+  <div class="info-box green"><strong>What you buy:</strong> determinism of structure, auditability (every transition is logged), resumability (checkpoint per super-step), and nodes you can unit-test. <strong>What it costs:</strong> rigidity and upfront state-schema design. A graph cannot discover a stage you did not draw.</div>
+
+  <h2>Anatomy: state, reducers, super-steps</h2>
+  <ul class="checklist">
+    <li><strong>State schema</strong> — typed, versioned, explicit. What is in state vs context vs an external store is the main design decision.</li>
+    <li><strong>Reducers</strong> — how a node's update merges into state: overwrite, append, or merge. Wrong reducer choice is the #1 source of graph bugs (lost parallel results, or a transcript that only grows).</li>
+    <li><strong>Super-steps</strong> — one pass through the currently active nodes. Parallel branches run in the same super-step; step budgets count super-steps, not tool calls.</li>
+    <li><strong>Fan-out / fan-in</strong> — spawn N parallel nodes (e.g. one per document clause), merge with a reducer. Subgraphs and subagents are just nodes with their own state.</li>
+    <li><strong>Human interrupt</strong> — pause at an edge, let a human edit state, resume. The approval gate is a graph feature, not a prompt request.</li>
+  </ul>
+  <div class="info-box"><strong>Anti-pattern: state = transcript.</strong> If state is just the message list, every node re-sends growing history and prefill cost grows quadratically (see Inference Internals: prefix caching only helps while the prefix is byte-identical). Keep state as facts and artifacts; build each node's context from state.</div>
+
+  <h2>Is it looping? The taxonomy</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">A loop is <strong>state not changing between iterations</strong>. Progress is a measurable state delta: a file written, a test result changed, a new source gathered, a field filled. Five failure shapes:</p>
+  <ul class="checklist">
+    <li><strong>Exact repeat</strong> — same tool, same arguments, again.</li>
+    <li><strong>Semantic repeat</strong> — paraphrased versions of the same action.</li>
+    <li><strong>Oscillation</strong> — A → B → A → B, each step undoing the last.</li>
+    <li><strong>No-progress drift</strong> — novel actions, zero delta toward the goal. The hardest to catch and the most expensive.</li>
+    <li><strong>Budget burn</strong> — real progress, but cost per step exploding as history grows.</li>
+  </ul>
+  <p style="color:var(--muted2);margin-bottom:14px;">Max-iterations is a backstop, not detection: it fires after the money is spent. And never ask the looping model whether it is looping — detection runs in the harness or on a graph edge, outside the model.</p>
+
+  <h2>Detection mechanisms</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Starting heuristics — tune them against your own traces, they are not measured constants:</p>
+  <ul class="checklist">
+    <li>Hash(tool + arguments): same hash ≥3 times in a window → exact-repeat detector.</li>
+    <li>Same tool in ≥5 of the last 8 calls → probable semantic loop.</li>
+    <li>State-delta check: no new facts, files, or fields changed in N steps → no-progress.</li>
+    <li>Progress metric per task type (tests passing, clauses checked, sources gathered) flat for N steps.</li>
+    <li>Cost-per-progress derivative rising while progress is flat → budget burn.</li>
+  </ul>
+
+  <h2>The escalation ladder</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">When a detector fires, escalate in order — each rung is cheaper than the next, and log which rung fired (that log is eval data):</p>
+  <ul class="checklist">
+    <li>Inject a loop-break observation naming the repeated action.</li>
+    <li>Force a strategy change: different tool, model, or temperature.</li>
+    <li>Compact context and restart the node from checkpointed state.</li>
+    <li>Escalate model tier for that node only.</li>
+    <li>Human interrupt with a state summary — what was tried, what changed, what is stuck.</li>
+    <li>Abort with best-effort output plus the trace. Never abort silently.</li>
+  </ul>
+
+  <h2>Budgets as a system</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Set all of them: step cap, token cap, wall-clock cap, dollar cap, and per-node caps. Loop cost is superlinear — each iteration resends a longer history. Worked example: a loop adding 2k tokens per iteration, starting at 10k context, uncached at $3/1M input: iteration costs run $0.030, $0.036, $0.042… and 20 iterations cost ≈ $0.99 in input alone, before output tokens. With a stable prefix at 0.1× cache-read pricing the same loop costs roughly a third of that — which is why append-only history matters. Framework recursion limits are the final circuit breaker, not your budget: LangGraph's defaults have drifted across versions and languages (historically 25 super-steps), so set <code class="inline">recursion_limit</code> explicitly, well below what you can afford to lose.</p>
+
+  <h2>Checkpointing, resume, time-travel</h2>
+  <ul class="checklist">
+    <li>Checkpoint after each super-step (SQLite locally, Postgres in production), keyed by thread/run ID.</li>
+    <li>Resume after crash without redoing completed nodes — requires idempotent nodes and tool-effect keys so replay does not double-send, double-pay, or double-write.</li>
+    <li>Fork from an earlier checkpoint to debug: change one input, replay, diff the traces.</li>
+    <li>Replay is not deterministic: temperature, tool side effects, and time all diverge. Treat traces as evidence, not as a recording.</li>
+  </ul>
+
+  <h2>Worked example: compliance clause check</h2>
+  <p style="color:var(--muted2);margin-bottom:14px;">Ingest standard → extract clauses (fan-out, one node per clause) → check each against the design (evaluator–optimizer cycle: checker node, conditional edge back on fail, max 3 cycles) → human gate → report. The no-progress detector watches the check cycle: if the set of unresolved clauses is identical after a full cycle, escalate instead of cycling again. Exercise: take a 12-step agent trace of your own and mark where each detector above would have fired.</p>
+  <div class="info-box green"><strong>Sources:</strong> <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph documentation</a> (graph API, persistence, interrupts). Thresholds labeled as heuristics; verify framework defaults against your installed version.</div>
+</div>`,
 'agents:safety': () => `<div class="panel" id="panel-agents-safety">
   <div class="breadcrumb">Agents › <span class="bc-accent">Advanced Patterns</span> › Safety &amp; Alignment</div>
   <h1>Safety <span class="hl">&amp; Alignment</span></h1>
@@ -10819,6 +10919,7 @@ function navigate(courseId, moduleId) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   const navItem = document.getElementById(`nav-${courseId}-${moduleId}`);
   if (navItem) navItem.classList.add('active');
+  setSidebar(false);
 
   // Update topbar
   const course = COURSES.find(c => c.id === courseId);
@@ -10978,6 +11079,16 @@ function switchTab(btn, groupId, targetId) {
   btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
+
+function setSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('nav-scrim').classList.toggle('open', open);
+  document.getElementById('nav-toggle').setAttribute('aria-expanded', open);
+}
+document.getElementById('nav-toggle').addEventListener('click', () => setSidebar(true));
+document.getElementById('nav-close').addEventListener('click', () => setSidebar(false));
+document.getElementById('nav-scrim').addEventListener('click', () => setSidebar(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setSidebar(false); });
 
 function toggleAcc(header) {
   header.classList.toggle('open');
