@@ -90,3 +90,12 @@ Read `CLAUDE.md` before starting any session — it's the AI's briefing document
 ## Contributing
 
 See `docs/adding-a-course.md` for the process. The prompt templates in `prompts/` are the fastest path to high-quality new content.
+
+## Versions
+
+The row at the top of the page shows the version, when the courses were last updated, and the next refresh. Its text is in `src/ai-academy.html`, so an old cached script cannot leave it empty. Update the version there and in the footer on every change.
+
+- **Minor (v1.0 → v1.1):** a content refresh, a fix, or a small change.
+- **Major (v1.x → v2.0):** a redesign, or a section added or removed.
+
+The [commit history](https://github.com/btaira/ai-academy/commits/master/) is the changelog: one commit per version, titled `v1.1: what changed`. The header links to all sites and to this repository, and its Light / Dark / Auto choice is shared by every btaira.github.io page.

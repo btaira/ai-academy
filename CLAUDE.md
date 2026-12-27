@@ -146,7 +146,7 @@ quiz: [
 ## DO NOT
 - Create separate CSS or JS files — everything stays in the single HTML file
 - Add npm dependencies or a build step
-- Use localStorage or sessionStorage (not supported in this environment)
+- Use localStorage or sessionStorage (not supported in this environment). One exception: the header's theme chooser saves `bt-theme`, wrapped so the page still works without storage
 - Add `${` shell variable syntax inside panel content without escaping
 - Use raw backtick characters inside panel HTML strings
 - Modify the quiz engine, switchTab(), toggleAcc(), navigate(), or switchCourse() functions

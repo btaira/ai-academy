@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper — AI Academy</title>
-<link rel="stylesheet" href="assets/decoder.css">
+<script>/* Saved theme, before first paint. The key is shared by every btaira.github.io page. */
+try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="assets/decoder.css?v=1.0">
 </head>
 <body>
 <div class="wrap">
@@ -13,6 +15,11 @@
     <a class="home" href="./">← Papers</a>
     <span class="spacer"></span>
     <button class="ghost" id="settings-btn">key settings</button>
+    <div class="site-nav" role="group" aria-label="Site">
+      <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+      <a href="https://github.com/btaira/ai-academy" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+      <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+    </div>
   </div>
 
   <div class="keypanel hide" id="keypanel">
@@ -66,5 +73,30 @@
 
 </div>
 <script type="module" src="assets/paper.js"></script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+pin(); show();
+}
+</script>
 </body>
 </html>

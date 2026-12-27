@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Engineering Academy</title>
+<script data-theme-boot>/* Saved theme, before first paint. The key is shared by every btaira.github.io page. */
+try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -11,33 +13,33 @@
    DESIGN TOKENS
 ═══════════════════════════════════════ */
 :root {
-  --bg:         #FAFBFC;
-  --surface:    #FFFFFF;
-  --card:       #F3F4F6;
-  --card2:      #E5E7EB;
-  --border:     #D1D5DB;
-  --text:       #1F2937;
-  --muted:      #6B7280;
-  --muted2:     #374151;
+  --bg:         light-dark(#FAFBFC, #0b1120);
+  --surface:    light-dark(#FFFFFF, #101828);
+  --card:       light-dark(#F3F4F6, #162033);
+  --card2:      light-dark(#E5E7EB, #1e2a40);
+  --border:     light-dark(#D1D5DB, #2f3d59);
+  --text:       light-dark(#1F2937, #e5eaf3);
+  --muted:      light-dark(#6B7280, #9aa7bc);
+  --muted2:     light-dark(#374151, #c5cedd);
 
   /* Course accent — overridden per course via .course-active class */
-  --accent:     #0D7377;
-  --accent-dim: rgba(13,115,119,0.1);
-  --accent-glow:rgba(13,115,119,0.15);
+  --accent:     light-dark(#0D7377, #35d0cb);
+  --accent-dim: light-dark(rgba(13,115,119,0.1), rgba(76,154,157,0.1));
+  --accent-glow:light-dark(rgba(13,115,119,0.15), rgba(76,154,157,0.15));
 
   /* Fixed palette — WCAG AA compliant with light backgrounds */
-  --cyan:       #0D7377;
-  --cyan-dim:   rgba(13,115,119,0.1);
-  --amber:      #B45309;
-  --amber-dim:  rgba(180,83,9,0.1);
-  --violet:     #6D28D9;
-  --violet-dim: rgba(109,40,217,0.1);
-  --green:      #047857;
-  --green-dim:  rgba(4,120,87,0.1);
-  --red:        #991B1B;
-  --red-dim:    rgba(153,27,27,0.1);
-  --teal:       #0F766E;
-  --teal-dim:   rgba(15,118,110,0.1);
+  --cyan:       light-dark(#0D7377, #35d0cb);
+  --cyan-dim:   light-dark(rgba(13,115,119,0.1), rgba(76,154,157,0.1));
+  --amber:      light-dark(#B45309, #ffb347);
+  --amber-dim:  light-dark(rgba(180,83,9,0.1), rgba(191,101,46,0.1));
+  --violet:     light-dark(#6D28D9, #bba4ff);
+  --violet-dim: light-dark(rgba(109,40,217,0.1), rgba(148,118,235,0.1));
+  --green:      light-dark(#047857, #4eeea8);
+  --green-dim:  light-dark(rgba(4,120,87,0.1), rgba(73,157,125,0.1));
+  --red:        light-dark(#991B1B, #ff9a94);
+  --red-dim:    light-dark(rgba(153,27,27,0.1), rgba(229,112,101,0.1));
+  --teal:       light-dark(#0F766E, #2dd4bf);
+  --teal-dim:   light-dark(rgba(15,118,110,0.1), rgba(75,154,146,0.1));
 
   /* Code-block palette — the fixed palette above is tuned for light
      backgrounds and fails contrast against the dark .code-block bg
@@ -277,7 +279,7 @@ body {
 
 .topbar {
   flex-shrink: 0;
-  background: rgba(8,13,26,0.92);
+  background: light-dark(rgba(255,255,255,0.92), rgba(8,13,26,0.92));
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   padding: 0 28px;
@@ -668,8 +670,8 @@ h3 {
   text-align: left;
 }
 .quiz-opt:hover:not(.answered) { border-color: var(--accent); }
-.quiz-opt.correct { border-color: var(--green); background: rgba(78,238,168,0.08); color: var(--green); }
-.quiz-opt.wrong   { border-color: var(--red);   background: rgba(255,107,107,0.08); color: var(--red); }
+.quiz-opt.correct { border-color: var(--green); background: light-dark(rgba(78,238,168,0.08), rgba(0,76,47,0.08)); color: var(--green); }
+.quiz-opt.wrong   { border-color: var(--red);   background: light-dark(rgba(255,107,107,0.08), rgba(169,37,46,0.08)); color: var(--red); }
 .opt-key { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 20px; flex-shrink: 0; }
 .quiz-fb {
   margin-top: 11px;
@@ -678,8 +680,8 @@ h3 {
   font-size: 13px;
   line-height: 1.6;
 }
-.quiz-fb.correct { background: rgba(78,238,168,0.07); color: var(--green); border: 1px solid rgba(78,238,168,0.2); }
-.quiz-fb.wrong   { background: rgba(255,107,107,0.07); color: #FF9999; border: 1px solid rgba(255,107,107,0.2); }
+.quiz-fb.correct { background: light-dark(rgba(78,238,168,0.07), rgba(0,76,47,0.07)); color: var(--green); border: 1px solid light-dark(rgba(78,238,168,0.2), rgba(0,76,47,0.2)); }
+.quiz-fb.wrong   { background: light-dark(rgba(255,107,107,0.07), rgba(169,37,46,0.07)); color: #FF9999; border: 1px solid light-dark(rgba(255,107,107,0.2), rgba(169,37,46,0.2)); }
 
 .quiz-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
 .btn {
@@ -731,7 +733,7 @@ h3 {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,179,71,0.05), transparent);
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, light-dark(rgba(255,179,71,0.05), rgba(96,61,3,0.05)), transparent);
   pointer-events: none;
 }
 .loop-svg {
@@ -865,18 +867,18 @@ code.inline {
 }
 
 /* course accent theming */
-.ca-mcp    { --accent: #0D7377; --accent-dim: rgba(13,115,119,0.1); --accent-glow: rgba(13,115,119,0.15); }
-.ca-agents { --accent: #B45309; --accent-dim: rgba(180,83,9,0.1); --accent-glow: rgba(180,83,9,0.15); }
-.ca-skills { --accent: #047857; --accent-dim: rgba(4,120,87,0.1); --accent-glow: rgba(4,120,87,0.15); }
-.ca-rag    { --accent: #0F766E; --accent-dim: rgba(15,118,110,0.1); --accent-glow: rgba(15,118,110,0.15); }
-.ca-prompts{ --accent: #6D28D9; --accent-dim: rgba(109,40,217,0.1); --accent-glow: rgba(109,40,217,0.15); }
-.ca-llm    { --accent: #9D174D; --accent-dim: rgba(157,23,77,0.1); --accent-glow: rgba(157,23,77,0.15); }
-.ca-hwai   { --accent: #92400E; --accent-dim: rgba(146,64,14,0.1); --accent-glow: rgba(146,64,14,0.15); }
-.ca-ctx    { --accent: #0369A1; --accent-dim: rgba(3,105,161,0.1); --accent-glow: rgba(3,105,161,0.15); }
-.ca-vibe   { --accent: #B45309; --accent-dim: rgba(180,83,9,0.1); --accent-glow: rgba(180,83,9,0.15); }
-.ca-qa     { --accent: #059669; --accent-dim: rgba(5,150,105,0.1); --accent-glow: rgba(5,150,105,0.15); }
-.ca-docker { --accent: #2563EB; --accent-dim: rgba(37,99,235,0.1); --accent-glow: rgba(37,99,235,0.15); }
-.ca-learn  { --accent: #F43F5E; --accent-dim: rgba(244,63,94,0.10); --accent-glow: rgba(244,63,94,0.20); }
+.ca-mcp  { --accent: light-dark(#0D7377, #00D4FF); --accent-dim: light-dark(rgba(13,115,119,0.1), rgba(0,212,255,0.12)); --accent-glow: light-dark(rgba(13,115,119,0.15), rgba(0,212,255,0.2)); }
+.ca-agents { --accent: light-dark(#B45309, #FFB347); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(255,179,71,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(255,179,71,0.2)); }
+.ca-skills { --accent: light-dark(#047857, #4EEEA8); --accent-dim: light-dark(rgba(4,120,87,0.1), rgba(78,238,168,0.12)); --accent-glow: light-dark(rgba(4,120,87,0.15), rgba(78,238,168,0.2)); }
+.ca-rag  { --accent: light-dark(#0F766E, #2DD4BF); --accent-dim: light-dark(rgba(15,118,110,0.1), rgba(45,212,191,0.12)); --accent-glow: light-dark(rgba(15,118,110,0.15), rgba(45,212,191,0.2)); }
+.ca-prompts { --accent: light-dark(#6D28D9, #A78BFA); --accent-dim: light-dark(rgba(109,40,217,0.1), rgba(167,139,250,0.12)); --accent-glow: light-dark(rgba(109,40,217,0.15), rgba(167,139,250,0.2)); }
+.ca-llm  { --accent: light-dark(#9D174D, #F472B6); --accent-dim: light-dark(rgba(157,23,77,0.1), rgba(244,114,182,0.12)); --accent-glow: light-dark(rgba(157,23,77,0.15), rgba(244,114,182,0.2)); }
+.ca-hwai { --accent: light-dark(#92400E, #FB923C); --accent-dim: light-dark(rgba(146,64,14,0.1), rgba(251,146,60,0.12)); --accent-glow: light-dark(rgba(146,64,14,0.15), rgba(251,146,60,0.2)); }
+.ca-ctx  { --accent: light-dark(#0369A1, #38BDF8); --accent-dim: light-dark(rgba(3,105,161,0.1), rgba(56,189,248,0.12)); --accent-glow: light-dark(rgba(3,105,161,0.15), rgba(56,189,248,0.2)); }
+.ca-vibe { --accent: light-dark(#B45309, #F59E0B); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(245,158,11,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(245,158,11,0.2)); }
+.ca-qa   { --accent: light-dark(#059669, #34D399); --accent-dim: light-dark(rgba(5,150,105,0.1), rgba(52,211,153,0.12)); --accent-glow: light-dark(rgba(5,150,105,0.15), rgba(52,211,153,0.2)); }
+.ca-docker { --accent: light-dark(#2563EB, #60A5FA); --accent-dim: light-dark(rgba(37,99,235,0.1), rgba(96,165,250,0.12)); --accent-glow: light-dark(rgba(37,99,235,0.15), rgba(96,165,250,0.2)); }
+.ca-learn { --accent: light-dark(#F43F5E, #F43F5E); --accent-dim: light-dark(rgba(244,63,94,0.10), rgba(244,63,94,0.12)); --accent-glow: light-dark(rgba(244,63,94,0.20), rgba(244,63,94,0.2)); }
 
 @media (max-width: 740px) {
   .panel { padding: 18px 16px 40px; }
@@ -902,7 +904,7 @@ code.inline {
              box-shadow: 0 0 40px rgba(31,41,55,.25); }
   #sidebar.open { transform: none; visibility: visible; }
   #nav-scrim { display: block; position: fixed; inset: 0; z-index: 30;
-               background: rgba(31,41,55,.45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+               background: light-dark(rgba(31,41,55,.45), rgba(183,187,195,0.45)); opacity: 0; pointer-events: none; transition: opacity .25s; }
   #nav-scrim.open { opacity: 1; pointer-events: auto; }
   #nav-toggle { display: inline-flex; align-items: center; justify-content: center;
                 width: 44px; height: 44px; margin-left: -12px; background: none; border: none;
@@ -912,6 +914,46 @@ code.inline {
   .nav-item { padding: 11px 18px; }
   .topbar { padding: 0 16px; }
 }
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light !important; }
+:root[data-theme="dark"] { color-scheme: dark !important; }
+
+/* Site controls: All sites, GitHub, theme. Same block on every btaira.github.io page. */
+.site-nav, .verbar { --bg: var(--surface); --line: light-dark(#8b95a5, #46587c); }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text); font-weight: 600; font-size: .92rem; }
+.site-nav a, .site-theme { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 40px; color: inherit; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.site-nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme { position: relative; padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.site-theme select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-height: 40px; padding: 0 1.35rem 0 0; cursor: pointer; }
+.site-theme option { background: var(--bg); color: var(--text); }
+.site-theme svg:last-child { position: absolute; right: 0; width: 14px; pointer-events: none; }
+@media (max-width: 1080px) { /* icons only */
+  .site-nav { gap: 0; }
+  .site-nav a span, .site-theme svg:last-child { display: none; }
+  .site-nav a, .site-theme { width: 40px; padding: 0; border: 0; }
+  .site-nav svg { width: 21px; height: 21px; }
+  .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
+  .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
+}
+
+/* Version box: version, snapshot, weak spots, next refresh. */
+.verbar {
+  display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.6rem; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--line); font-size: .88rem;
+}
+.verbar > span { padding: .45rem .9rem; background: var(--bg); }
+.verbar .vb-ver { background: var(--vb-tag, #E1D6FA); color: #101B45; font-weight: 700; letter-spacing: .03em; }
+.verbar .vb-date { font-weight: 700; }
+.verbar .vb-stale { background: var(--vb-warn, #FFE3A0); color: #101B45; font-weight: 600; }
+.verbar .vb-fresh { flex: 1 1 200px; color: var(--muted); }
+@media (max-width: 1000px) { .verbar > span { flex: 1 1 auto; } }
+.site-nav { font-size: 13px; }
+.vb-wrap { max-width: 980px; padding: 18px 36px 0; }
+.hist { font-size: 12px; color: var(--muted); padding: 0 36px 28px; } .hist a { color: inherit; }
+@media (max-width: 760px) { .vb-wrap { padding: 14px 16px 0; } .hist { padding: 0 16px 24px; } .topbar { padding-inline: 14px; gap: 8px; } .topbar-module-badge { display: none; } }
+@media print { :root, :root[data-theme] { color-scheme: light !important; } .site-nav, .site-row { display: none !important; } }
 </style>
 </head>
 <body class="ca-mcp">
@@ -967,12 +1009,19 @@ code.inline {
     </div>
     <div class="topbar-right">
       <span class="topbar-module-badge" id="topbar-module-badge"></span>
+      <div class="site-nav" role="group" aria-label="Site">
+        <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+        <a href="https://github.com/btaira/ai-academy" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+        <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+      </div>
     </div>
   </div>
 
   <div id="content-scroll">
+    <div class="vb-wrap"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.0</span><span class="vb-date">Courses updated December 19, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div></div>
     <!-- panels injected here by JS -->
     <div id="panels-mount"></div>
+    <p class="hist"><span id="ver">v1.0</span> · <a href="https://github.com/btaira/ai-academy/commits/master/" target="_blank" rel="noopener">Version history</a></p>
   </div>
 </main>
 
@@ -3223,8 +3272,8 @@ ollama pull llama3.3   <span class="c"># or: mistral, qwen2.5, etc.</span></div>
       <!-- Arrow → back to Perceive -->
       <path d="M200 164 Q130 175 95 132" stroke="#4EEEA8" stroke-width="1.2" fill="none" marker-end="url(#arr4)"/>
       <!-- Center label -->
-      <text x="270" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#3A4E72">AGENT</text>
-      <text x="270" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#3A4E72">LOOP</text>
+      <text x="270" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" style="fill: light-dark(#3A4E72, #9DB0D3)">AGENT</text>
+      <text x="270" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" style="fill: light-dark(#3A4E72, #9DB0D3)">LOOP</text>
       <!-- Arrowheads -->
       <defs>
         <marker id="arr"  markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#FFB347"/></marker>
@@ -12047,6 +12096,31 @@ document.addEventListener('click', (e) => {
 
   updateProgress();
 })();
+</script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+pin(); show();
+}
 </script>
 </body>
 </html>
