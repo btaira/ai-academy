@@ -19,26 +19,26 @@ try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'da
   --card2:      light-dark(#E5E7EB, #1e2a40);
   --border:     light-dark(#D1D5DB, #2f3d59);
   --text:       light-dark(#1F2937, #e5eaf3);
-  --muted:      light-dark(#6B7280, #9aa7bc);
+  --muted:      light-dark(#5F6572, #9aa7bc);
   --muted2:     light-dark(#374151, #c5cedd);
 
   /* Course accent — overridden per course via .course-active class */
-  --accent:     light-dark(#0D7377, #35d0cb);
+  --accent:     light-dark(#0C6B6F, #35d0cb);
   --accent-dim: light-dark(rgba(13,115,119,0.1), rgba(76,154,157,0.1));
   --accent-glow:light-dark(rgba(13,115,119,0.15), rgba(76,154,157,0.15));
 
   /* Fixed palette — WCAG AA compliant with light backgrounds */
-  --cyan:       light-dark(#0D7377, #35d0cb);
+  --cyan:       light-dark(#0C6B6F, #35d0cb);
   --cyan-dim:   light-dark(rgba(13,115,119,0.1), rgba(76,154,157,0.1));
-  --amber:      light-dark(#B45309, #ffb347);
+  --amber:      light-dark(#9E4908, #ffb347);
   --amber-dim:  light-dark(rgba(180,83,9,0.1), rgba(191,101,46,0.1));
   --violet:     light-dark(#6D28D9, #bba4ff);
   --violet-dim: light-dark(rgba(109,40,217,0.1), rgba(148,118,235,0.1));
-  --green:      light-dark(#047857, #4eeea8);
+  --green:      light-dark(#046E50, #4eeea8);
   --green-dim:  light-dark(rgba(4,120,87,0.1), rgba(73,157,125,0.1));
   --red:        light-dark(#991B1B, #ff9a94);
   --red-dim:    light-dark(rgba(153,27,27,0.1), rgba(229,112,101,0.1));
-  --teal:       light-dark(#0F766E, #2dd4bf);
+  --teal:       light-dark(#0E6D65, #2dd4bf);
   --teal-dim:   light-dark(rgba(15,118,110,0.1), rgba(75,154,146,0.1));
 
   /* Code-block palette — the fixed palette above is tuned for light
@@ -179,10 +179,10 @@ body {
 }
 .papers-pill {
   border-color: rgba(244,63,94,0.35);
-  color: #F43F5E;
+  color: light-dark(#B52F46, #F43F5E);
   background: rgba(244,63,94,0.08);
 }
-.papers-pill:hover { color: #F43F5E; border-color: #F43F5E; background: rgba(244,63,94,0.14); }
+.papers-pill:hover { color: light-dark(#B52F46, #F43F5E); border-color: #F43F5E; background: rgba(244,63,94,0.14); }
 .papers-pill .pill-dot { background: #F43F5E; }
 
 /* Nav list */
@@ -299,6 +299,22 @@ body {
   white-space: nowrap;
   flex-shrink: 0;
 }
+/* navigate() sets each course's raw (dark-theme) accentColor inline, which is too faint
+   on the light theme. Swap in that course's light-theme accent (same hue, from the .ca-*
+   rules below); dark keeps the original colour. Matches the inline style the browser
+   serialises, so an unmatched colour just falls back to the old behaviour. */
+#topbar-course-badge[style*="color: rgb(0, 212, 255)"] { color: light-dark(#0C6B6F, #00D4FF) !important; } /* mcp */
+#topbar-course-badge[style*="color: rgb(255, 179, 71)"] { color: light-dark(#9E4908, #FFB347) !important; } /* agents */
+#topbar-course-badge[style*="color: rgb(78, 238, 168)"] { color: light-dark(#046E50, #4EEEA8) !important; } /* skills */
+#topbar-course-badge[style*="color: rgb(45, 212, 191)"] { color: light-dark(#0E6D65, #2DD4BF) !important; } /* rag */
+#topbar-course-badge[style*="color: rgb(167, 139, 250)"] { color: light-dark(#6D28D9, #A78BFA) !important; } /* prompts */
+#topbar-course-badge[style*="color: rgb(244, 114, 182)"] { color: light-dark(#9D174D, #F472B6) !important; } /* llm */
+#topbar-course-badge[style*="color: rgb(251, 146, 60)"] { color: light-dark(#92400E, #FB923C) !important; } /* hwai */
+#topbar-course-badge[style*="color: rgb(56, 189, 248)"] { color: light-dark(#03659B, #38BDF8) !important; } /* ctx */
+#topbar-course-badge[style*="color: rgb(245, 158, 11)"] { color: light-dark(#9E4908, #F59E0B) !important; } /* vibe */
+#topbar-course-badge[style*="color: rgb(52, 211, 153)"] { color: light-dark(#047250, #34D399) !important; } /* qa */
+#topbar-course-badge[style*="color: rgb(96, 165, 250)"] { color: light-dark(#2158D1, #60A5FA) !important; } /* docker */
+#topbar-course-badge[style*="color: rgb(244, 63, 94)"] { color: light-dark(#B52F46, #F43F5E) !important; } /* learn */
 .topbar-title {
   font-family: var(--display);
   font-weight: 600;
@@ -850,6 +866,8 @@ h3 {
 
 /* highlights */
 .hl        { color: var(--accent); font-weight: 500; transition: color 0.4s; }
+/* .code-block stays dark in both themes, so light-theme accents are unreadable inside it */
+.code-block .hl { color: light-dark(var(--code-name), var(--accent)); }
 .hl-amber  { color: var(--amber);  font-weight: 500; }
 .hl-green  { color: var(--green);  font-weight: 500; }
 .hl-violet { color: var(--violet); font-weight: 500; }
@@ -867,18 +885,18 @@ code.inline {
 }
 
 /* course accent theming */
-.ca-mcp  { --accent: light-dark(#0D7377, #00D4FF); --accent-dim: light-dark(rgba(13,115,119,0.1), rgba(0,212,255,0.12)); --accent-glow: light-dark(rgba(13,115,119,0.15), rgba(0,212,255,0.2)); }
-.ca-agents { --accent: light-dark(#B45309, #FFB347); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(255,179,71,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(255,179,71,0.2)); }
-.ca-skills { --accent: light-dark(#047857, #4EEEA8); --accent-dim: light-dark(rgba(4,120,87,0.1), rgba(78,238,168,0.12)); --accent-glow: light-dark(rgba(4,120,87,0.15), rgba(78,238,168,0.2)); }
-.ca-rag  { --accent: light-dark(#0F766E, #2DD4BF); --accent-dim: light-dark(rgba(15,118,110,0.1), rgba(45,212,191,0.12)); --accent-glow: light-dark(rgba(15,118,110,0.15), rgba(45,212,191,0.2)); }
+.ca-mcp  { --accent: light-dark(#0C6B6F, #00D4FF); --accent-dim: light-dark(rgba(13,115,119,0.1), rgba(0,212,255,0.12)); --accent-glow: light-dark(rgba(13,115,119,0.15), rgba(0,212,255,0.2)); }
+.ca-agents { --accent: light-dark(#9E4908, #FFB347); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(255,179,71,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(255,179,71,0.2)); }
+.ca-skills { --accent: light-dark(#046E50, #4EEEA8); --accent-dim: light-dark(rgba(4,120,87,0.1), rgba(78,238,168,0.12)); --accent-glow: light-dark(rgba(4,120,87,0.15), rgba(78,238,168,0.2)); }
+.ca-rag  { --accent: light-dark(#0E6D65, #2DD4BF); --accent-dim: light-dark(rgba(15,118,110,0.1), rgba(45,212,191,0.12)); --accent-glow: light-dark(rgba(15,118,110,0.15), rgba(45,212,191,0.2)); }
 .ca-prompts { --accent: light-dark(#6D28D9, #A78BFA); --accent-dim: light-dark(rgba(109,40,217,0.1), rgba(167,139,250,0.12)); --accent-glow: light-dark(rgba(109,40,217,0.15), rgba(167,139,250,0.2)); }
 .ca-llm  { --accent: light-dark(#9D174D, #F472B6); --accent-dim: light-dark(rgba(157,23,77,0.1), rgba(244,114,182,0.12)); --accent-glow: light-dark(rgba(157,23,77,0.15), rgba(244,114,182,0.2)); }
 .ca-hwai { --accent: light-dark(#92400E, #FB923C); --accent-dim: light-dark(rgba(146,64,14,0.1), rgba(251,146,60,0.12)); --accent-glow: light-dark(rgba(146,64,14,0.15), rgba(251,146,60,0.2)); }
-.ca-ctx  { --accent: light-dark(#0369A1, #38BDF8); --accent-dim: light-dark(rgba(3,105,161,0.1), rgba(56,189,248,0.12)); --accent-glow: light-dark(rgba(3,105,161,0.15), rgba(56,189,248,0.2)); }
-.ca-vibe { --accent: light-dark(#B45309, #F59E0B); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(245,158,11,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(245,158,11,0.2)); }
-.ca-qa   { --accent: light-dark(#059669, #34D399); --accent-dim: light-dark(rgba(5,150,105,0.1), rgba(52,211,153,0.12)); --accent-glow: light-dark(rgba(5,150,105,0.15), rgba(52,211,153,0.2)); }
-.ca-docker { --accent: light-dark(#2563EB, #60A5FA); --accent-dim: light-dark(rgba(37,99,235,0.1), rgba(96,165,250,0.12)); --accent-glow: light-dark(rgba(37,99,235,0.15), rgba(96,165,250,0.2)); }
-.ca-learn { --accent: light-dark(#F43F5E, #F43F5E); --accent-dim: light-dark(rgba(244,63,94,0.10), rgba(244,63,94,0.12)); --accent-glow: light-dark(rgba(244,63,94,0.20), rgba(244,63,94,0.2)); }
+.ca-ctx  { --accent: light-dark(#03659B, #38BDF8); --accent-dim: light-dark(rgba(3,105,161,0.1), rgba(56,189,248,0.12)); --accent-glow: light-dark(rgba(3,105,161,0.15), rgba(56,189,248,0.2)); }
+.ca-vibe { --accent: light-dark(#9E4908, #F59E0B); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(245,158,11,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(245,158,11,0.2)); }
+.ca-qa   { --accent: light-dark(#047250, #34D399); --accent-dim: light-dark(rgba(5,150,105,0.1), rgba(52,211,153,0.12)); --accent-glow: light-dark(rgba(5,150,105,0.15), rgba(52,211,153,0.2)); }
+.ca-docker { --accent: light-dark(#2158D1, #60A5FA); --accent-dim: light-dark(rgba(37,99,235,0.1), rgba(96,165,250,0.12)); --accent-glow: light-dark(rgba(37,99,235,0.15), rgba(96,165,250,0.2)); }
+.ca-learn { --accent: light-dark(#B52F46, #F43F5E); --accent-dim: light-dark(rgba(244,63,94,0.10), rgba(244,63,94,0.12)); --accent-glow: light-dark(rgba(244,63,94,0.20), rgba(244,63,94,0.2)); }
 
 @media (max-width: 740px) {
   .panel { padding: 18px 16px 40px; }
@@ -1018,10 +1036,10 @@ code.inline {
   </div>
 
   <div id="content-scroll">
-    <div class="vb-wrap"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.0</span><span class="vb-date">Courses updated December 19, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div></div>
+    <div class="vb-wrap"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.1</span><span class="vb-date">Courses updated December 19, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div></div>
     <!-- panels injected here by JS -->
     <div id="panels-mount"></div>
-    <p class="hist"><span id="ver">v1.0</span> · <a href="https://github.com/btaira/ai-academy/commits/master/" target="_blank" rel="noopener">Version history</a></p>
+    <p class="hist"><span id="ver">v1.1</span> · <a href="https://github.com/btaira/ai-academy/commits/master/" target="_blank" rel="noopener">Version history</a></p>
   </div>
 </main>
 
@@ -2338,9 +2356,9 @@ $ claude --mcp-server   <span class="c"># expose Claude Code as MCP server</span
   <div class="vendor-table">
     <div class="vendor-row vr-header"><div>Vendor</div><div>Approach</div><div>Status</div><div>Role</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--cyan)">🌊 Anthropic</div></div><div class="vendor-desc">Created &amp; open-sourced MCP. Ships reference servers, Python/TS SDKs, Claude Desktop + Code as reference hosts.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Creator &amp; steward</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#4A90D9">🔷 Google</div></div><div class="vendor-desc">MCP in Gemini, AI Studio, ADK. Ships Workspace MCP suite (Drive, Docs, Calendar, Gmail). Gemini CLI is open-source with MCP client.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Major adopter</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#10B981">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK has MCP support. ChatGPT supports remote MCP servers. Codex CLI is MCP-client enabled.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Late → full</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#0078D4">🪟 Microsoft</div></div><div class="vendor-desc">VS Code Copilot Chat is MCP host. Azure AI Foundry supports MCP server deployment. GitHub official MCP server.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Enterprise</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#2F6DB0, #4A90D9)">🔷 Google</div></div><div class="vendor-desc">MCP in Gemini, AI Studio, ADK. Ships Workspace MCP suite (Drive, Docs, Calendar, Gmail). Gemini CLI is open-source with MCP client.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Major adopter</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#047857, #10B981)">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK has MCP support. ChatGPT supports remote MCP servers. Codex CLI is MCP-client enabled.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Late → full</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #0078D4)">🪟 Microsoft</div></div><div class="vendor-desc">VS Code Copilot Chat is MCP host. Azure AI Foundry supports MCP server deployment. GitHub official MCP server.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Enterprise</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--amber)">🔥 Meta</div></div><div class="vendor-desc">Llama Stack has MCP-compatible patterns. Third-party Llama hosts (Ollama, LM Studio) support MCP.</div><div><span class="status-badge sb-beta">Ecosystem</span></div><div style="font-size:12px;color:var(--muted)">Via 3rd parties</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--violet)">⚡ Mistral</div></div><div class="vendor-desc">Le Chat added MCP server support. Mistral function calling maps cleanly to MCP tool definitions.</div><div><span class="status-badge sb-beta">Growing</span></div><div style="font-size:12px;color:var(--muted)">EU enterprise</div></div>
   </div>
@@ -4155,9 +4173,9 @@ invoke_agent clause-check            8.42s  status=ok  prompt=v14  code=git:a1b2
   <div class="vendor-table">
     <div class="vendor-row vr-header"><div>Vendor</div><div>Agent Approach</div><div>Status</div><div>Key Strength</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--cyan)">🌊 Anthropic</div></div><div class="vendor-desc">Claude 3.x/4.x series with extended thinking for deep reasoning. Claude Code is the reference agentic tool. Anthropic emphasizes safe, minimal-footprint agents with explicit HITL guidelines.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Safety + reasoning</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#10B981">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK with handoffs, GPT-4o for fast tool use, o3 for deep reasoning. Codex CLI for agentic coding. Strong on parallel tool calling and structured output.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Speed + ecosystem</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#4A90D9">🔷 Google</div></div><div class="vendor-desc">Gemini 2.x with 1M-token context window for long-running tasks. ADK for framework. Deep Workspace integration. Project Mariner for browser agents.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Context + Workspace</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:#0078D4">🪟 Microsoft</div></div><div class="vendor-desc">AutoGen for multi-agent research. Copilot Studio for enterprise agents. Azure AI Foundry for deployment. Focus on enterprise governance and compliance.</div><div><span class="status-badge sb-native">Enterprise</span></div><div style="font-size:12px;color:var(--muted)">Enterprise governance</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#047857, #10B981)">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK with handoffs, GPT-4o for fast tool use, o3 for deep reasoning. Codex CLI for agentic coding. Strong on parallel tool calling and structured output.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Speed + ecosystem</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#2F6DB0, #4A90D9)">🔷 Google</div></div><div class="vendor-desc">Gemini 2.x with 1M-token context window for long-running tasks. ADK for framework. Deep Workspace integration. Project Mariner for browser agents.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Context + Workspace</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #0078D4)">🪟 Microsoft</div></div><div class="vendor-desc">AutoGen for multi-agent research. Copilot Studio for enterprise agents. Azure AI Foundry for deployment. Focus on enterprise governance and compliance.</div><div><span class="status-badge sb-native">Enterprise</span></div><div style="font-size:12px;color:var(--muted)">Enterprise governance</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--amber)">🔥 Meta</div></div><div class="vendor-desc">Llama 4 Scout (long context) and Maverick. Meta emphasizes open-weight models that can be self-hosted for private agent deployments with no data leaving your infrastructure.</div><div><span class="status-badge sb-beta">Growing</span></div><div style="font-size:12px;color:var(--muted)">Open weight / private</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--violet)">⚡ Mistral</div></div><div class="vendor-desc">Mistral Large for reasoning-heavy tasks. Strong function calling. European data residency option. le chat agent mode for consumer. Codestral for coding agents.</div><div><span class="status-badge sb-beta">EU-focused</span></div><div style="font-size:12px;color:var(--muted)">EU sovereignty</div></div>
   </div>
@@ -10894,7 +10912,8 @@ echo.
 echo ============================================
 echo  DONE. Image: %APP_NAME%:%TIMESTAMP%
 echo  Git SHA:     %GIT_SHA%
-echo ============================================  <h2>End-of-Session Build Script (macOS / Linux .sh)</h2>
+echo ============================================</div>
+  <h2>End-of-Session Build Script (macOS / Linux .sh)</h2>
   <div class="code-block"><span class="code-label">// scripts/session-end.sh</span>#!/usr/bin/env bash
 set -euo pipefail
 

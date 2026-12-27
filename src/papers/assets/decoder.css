@@ -2,7 +2,7 @@
    Shared styles for the papers library and the single-paper reader. */
 
 :root{
-  --ink:light-dark(#12161B, #eaeff4); --ink2:light-dark(#3A434F, #c2ccd7); --ink3:light-dark(#6C7783, #98a5b3);
+  --ink:light-dark(#12161B, #eaeff4); --ink2:light-dark(#3A434F, #c2ccd7); --ink3:light-dark(#5D6671, #98a5b3);
   --bg:light-dark(#E9ECEE, #0d131a); --panel:light-dark(#FFFFFF, #151e28); --line:light-dark(#CFD5DA, #33414f); --line2:light-dark(#E3E7EA, #26323e);
   --signal:light-dark(#1B4FD8, #8fb1ff); --verify:light-dark(#0F6E4F, #5fd6a8); --flag:light-dark(#8E5514, #f0b26b);
   --serif: Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
