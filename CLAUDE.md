@@ -171,6 +171,11 @@ Order follows the learner journey: model fundamentals → communicating with it 
 mcp=#00D4FF · agents=#FFB347 · skills=#4EEEA8 · rag=#2DD4BF · prompts=#A78BFA
 llm=#F472B6 · hwai=#FB923C · ctx=#38BDF8 · vibe=#F59E0B · qa=#34D399 · docker=#60A5FA · learn=#F43F5E
 
+These are the `accentColor` values in COURSES. The `.ca-*` CSS rules use `light-dark()`: light
+mode has its own darker shade of each hue, and dark mode mostly uses the value above. Two dark
+values are slightly lighter so text stays at WCAG AA (4.5:1) on the dark backgrounds:
+learn uses #F8617A in dark (light keeps #B52F46), and prompts uses #AB91FA in dark.
+
 ## Papers library (`src/papers/`)
 
 A decoded-paper reader for the academy, linked from the sidebar as the "Research Papers"

@@ -314,7 +314,7 @@ body {
 #topbar-course-badge[style*="color: rgb(245, 158, 11)"] { color: light-dark(#9E4908, #F59E0B) !important; } /* vibe */
 #topbar-course-badge[style*="color: rgb(52, 211, 153)"] { color: light-dark(#047250, #34D399) !important; } /* qa */
 #topbar-course-badge[style*="color: rgb(96, 165, 250)"] { color: light-dark(#2158D1, #60A5FA) !important; } /* docker */
-#topbar-course-badge[style*="color: rgb(244, 63, 94)"] { color: light-dark(#B52F46, #F43F5E) !important; } /* learn */
+#topbar-course-badge[style*="color: rgb(244, 63, 94)"] { color: light-dark(#B52F46, #F8617A) !important; } /* learn */
 .topbar-title {
   font-family: var(--display);
   font-weight: 600;
@@ -889,14 +889,14 @@ code.inline {
 .ca-agents { --accent: light-dark(#9E4908, #FFB347); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(255,179,71,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(255,179,71,0.2)); }
 .ca-skills { --accent: light-dark(#046E50, #4EEEA8); --accent-dim: light-dark(rgba(4,120,87,0.1), rgba(78,238,168,0.12)); --accent-glow: light-dark(rgba(4,120,87,0.15), rgba(78,238,168,0.2)); }
 .ca-rag  { --accent: light-dark(#0E6D65, #2DD4BF); --accent-dim: light-dark(rgba(15,118,110,0.1), rgba(45,212,191,0.12)); --accent-glow: light-dark(rgba(15,118,110,0.15), rgba(45,212,191,0.2)); }
-.ca-prompts { --accent: light-dark(#6D28D9, #A78BFA); --accent-dim: light-dark(rgba(109,40,217,0.1), rgba(167,139,250,0.12)); --accent-glow: light-dark(rgba(109,40,217,0.15), rgba(167,139,250,0.2)); }
+.ca-prompts { --accent: light-dark(#6D28D9, #AB91FA); --accent-dim: light-dark(rgba(109,40,217,0.1), rgba(167,139,250,0.12)); --accent-glow: light-dark(rgba(109,40,217,0.15), rgba(167,139,250,0.2)); }
 .ca-llm  { --accent: light-dark(#9D174D, #F472B6); --accent-dim: light-dark(rgba(157,23,77,0.1), rgba(244,114,182,0.12)); --accent-glow: light-dark(rgba(157,23,77,0.15), rgba(244,114,182,0.2)); }
 .ca-hwai { --accent: light-dark(#92400E, #FB923C); --accent-dim: light-dark(rgba(146,64,14,0.1), rgba(251,146,60,0.12)); --accent-glow: light-dark(rgba(146,64,14,0.15), rgba(251,146,60,0.2)); }
 .ca-ctx  { --accent: light-dark(#03659B, #38BDF8); --accent-dim: light-dark(rgba(3,105,161,0.1), rgba(56,189,248,0.12)); --accent-glow: light-dark(rgba(3,105,161,0.15), rgba(56,189,248,0.2)); }
 .ca-vibe { --accent: light-dark(#9E4908, #F59E0B); --accent-dim: light-dark(rgba(180,83,9,0.1), rgba(245,158,11,0.12)); --accent-glow: light-dark(rgba(180,83,9,0.15), rgba(245,158,11,0.2)); }
 .ca-qa   { --accent: light-dark(#047250, #34D399); --accent-dim: light-dark(rgba(5,150,105,0.1), rgba(52,211,153,0.12)); --accent-glow: light-dark(rgba(5,150,105,0.15), rgba(52,211,153,0.2)); }
 .ca-docker { --accent: light-dark(#2158D1, #60A5FA); --accent-dim: light-dark(rgba(37,99,235,0.1), rgba(96,165,250,0.12)); --accent-glow: light-dark(rgba(37,99,235,0.15), rgba(96,165,250,0.2)); }
-.ca-learn { --accent: light-dark(#B52F46, #F43F5E); --accent-dim: light-dark(rgba(244,63,94,0.10), rgba(244,63,94,0.12)); --accent-glow: light-dark(rgba(244,63,94,0.20), rgba(244,63,94,0.2)); }
+.ca-learn { --accent: light-dark(#B52F46, #F8617A); --accent-dim: light-dark(rgba(244,63,94,0.10), rgba(244,63,94,0.12)); --accent-glow: light-dark(rgba(244,63,94,0.20), rgba(244,63,94,0.2)); }
 
 @media (max-width: 740px) {
   .panel { padding: 18px 16px 40px; }
@@ -1036,10 +1036,10 @@ code.inline {
   </div>
 
   <div id="content-scroll">
-    <div class="vb-wrap"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.2</span><span class="vb-date">Courses updated December 19, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div></div>
+    <div class="vb-wrap"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.3</span><span class="vb-date">Courses updated December 19, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div></div>
     <!-- panels injected here by JS -->
     <div id="panels-mount"></div>
-    <p class="hist"><span id="ver">v1.2</span> · <a href="https://github.com/btaira/ai-academy/commits/master/" target="_blank" rel="noopener">Version history</a></p>
+    <p class="hist"><span id="ver">v1.3</span> · <a href="https://github.com/btaira/ai-academy/commits/master/" target="_blank" rel="noopener">Version history</a></p>
   </div>
 </main>
 
@@ -2358,7 +2358,7 @@ $ claude --mcp-server   <span class="c"># expose Claude Code as MCP server</span
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--cyan)">🌊 Anthropic</div></div><div class="vendor-desc">Created &amp; open-sourced MCP. Ships reference servers, Python/TS SDKs, Claude Desktop + Code as reference hosts.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Creator &amp; steward</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#2F6DB0, #4A90D9)">🔷 Google</div></div><div class="vendor-desc">MCP in Gemini, AI Studio, ADK. Ships Workspace MCP suite (Drive, Docs, Calendar, Gmail). Gemini CLI is open-source with MCP client.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Major adopter</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#047857, #10B981)">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK has MCP support. ChatGPT supports remote MCP servers. Codex CLI is MCP-client enabled.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Late → full</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #0078D4)">🪟 Microsoft</div></div><div class="vendor-desc">VS Code Copilot Chat is MCP host. Azure AI Foundry supports MCP server deployment. GitHub official MCP server.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Enterprise</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #1A86DA)">🪟 Microsoft</div></div><div class="vendor-desc">VS Code Copilot Chat is MCP host. Azure AI Foundry supports MCP server deployment. GitHub official MCP server.</div><div><span class="status-badge sb-native">Native</span></div><div style="font-size:12px;color:var(--muted)">Enterprise</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--amber)">🔥 Meta</div></div><div class="vendor-desc">Llama Stack has MCP-compatible patterns. Third-party Llama hosts (Ollama, LM Studio) support MCP.</div><div><span class="status-badge sb-beta">Ecosystem</span></div><div style="font-size:12px;color:var(--muted)">Via 3rd parties</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--violet)">⚡ Mistral</div></div><div class="vendor-desc">Le Chat added MCP server support. Mistral function calling maps cleanly to MCP tool definitions.</div><div><span class="status-badge sb-beta">Growing</span></div><div style="font-size:12px;color:var(--muted)">EU enterprise</div></div>
   </div>
@@ -4175,7 +4175,7 @@ invoke_agent clause-check            8.42s  status=ok  prompt=v14  code=git:a1b2
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--cyan)">🌊 Anthropic</div></div><div class="vendor-desc">Claude 3.x/4.x series with extended thinking for deep reasoning. Claude Code is the reference agentic tool. Anthropic emphasizes safe, minimal-footprint agents with explicit HITL guidelines.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Safety + reasoning</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#047857, #10B981)">🤖 OpenAI</div></div><div class="vendor-desc">Agents SDK with handoffs, GPT-4o for fast tool use, o3 for deep reasoning. Codex CLI for agentic coding. Strong on parallel tool calling and structured output.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Speed + ecosystem</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#2F6DB0, #4A90D9)">🔷 Google</div></div><div class="vendor-desc">Gemini 2.x with 1M-token context window for long-running tasks. ADK for framework. Deep Workspace integration. Project Mariner for browser agents.</div><div><span class="status-badge sb-native">Leading</span></div><div style="font-size:12px;color:var(--muted)">Context + Workspace</div></div>
-    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #0078D4)">🪟 Microsoft</div></div><div class="vendor-desc">AutoGen for multi-agent research. Copilot Studio for enterprise agents. Azure AI Foundry for deployment. Focus on enterprise governance and compliance.</div><div><span class="status-badge sb-native">Enterprise</span></div><div style="font-size:12px;color:var(--muted)">Enterprise governance</div></div>
+    <div class="vendor-row"><div><div class="vendor-name" style="color:light-dark(#0067B8, #1A86DA)">🪟 Microsoft</div></div><div class="vendor-desc">AutoGen for multi-agent research. Copilot Studio for enterprise agents. Azure AI Foundry for deployment. Focus on enterprise governance and compliance.</div><div><span class="status-badge sb-native">Enterprise</span></div><div style="font-size:12px;color:var(--muted)">Enterprise governance</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--amber)">🔥 Meta</div></div><div class="vendor-desc">Llama 4 Scout (long context) and Maverick. Meta emphasizes open-weight models that can be self-hosted for private agent deployments with no data leaving your infrastructure.</div><div><span class="status-badge sb-beta">Growing</span></div><div style="font-size:12px;color:var(--muted)">Open weight / private</div></div>
     <div class="vendor-row"><div><div class="vendor-name" style="color:var(--violet)">⚡ Mistral</div></div><div class="vendor-desc">Mistral Large for reasoning-heavy tasks. Strong function calling. European data residency option. le chat agent mode for consumer. Codestral for coding agents.</div><div><span class="status-badge sb-beta">EU-focused</span></div><div style="font-size:12px;color:var(--muted)">EU sovereignty</div></div>
   </div>
