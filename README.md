@@ -15,7 +15,7 @@ xdg-open src/ai-academy.html    # Linux
 
 ## What's Inside
 
-12 courses, 175 modules of hands-on AI engineering training. Course order
+12 courses, 188 modules of hands-on AI engineering training. Course order
 follows the learner journey: model fundamentals → communicating with it →
 managing its inputs → grounding it in data → practical synthesis →
 connecting tools → autonomous agents → applying AI to software engineering
@@ -23,13 +23,13 @@ practice → a specialized vertical.
 
 | # | Course | Modules | Topics |
 |---|--------|---------|--------|
-| 1 | LLM Fundamentals | 16 | Tokens, attention, sampling, quantization, local models |
+| 1 | LLM Fundamentals | 19 | Tokens, attention, sampling, quantization, local models |
 | 2 | Prompt Engineering | 14 | Zero-shot, few-shot, CoT, system prompts, optimization |
-| 3 | Context Engineering | 14 | Token budget, ordering, compression, memory, failure modes |
+| 3 | Context Engineering | 15 | Token budget, ordering, compression, memory, failure modes |
 | 4 | RAG Deep Dive | 14 | Embeddings, vector DBs, chunking, reranking, evaluation |
-| 5 | AI Skills Training | 17 | Prompting, evaluation, tool design, automation, ethics |
+| 5 | AI Skills Training | 21 | Prompting, evaluation, tool design, automation, ethics |
 | 6 | Model Context Protocol | 16 | Architecture, protocol, web, mobile, CLI, vendors |
-| 7 | Agentic AI Systems | 16 | Reasoning, memory, planning, tools, multi-agent, safety |
+| 7 | Agentic AI Systems | 21 | Reasoning, memory, planning, tools, multi-agent, safety |
 | 8 | Managing Vibe-Coded Projects | 15 | Structure, CLAUDE.md, anti-bloat, git hygiene, refactoring |
 | 9 | QA Stack & GitHub Actions | 14 | Unit tests, integration, E2E, GitHub Actions, AI test gen |
 | 10 | Docker with AI | 13 | Dockerfile, Compose, images, scripts, AI prompts |

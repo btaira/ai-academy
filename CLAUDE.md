@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Brief
 A single-file HTML interactive training platform covering AI engineering topics.
-Built iteratively with Claude. 12 courses, 175 modules (see build-stats.js for current counts).
+Built iteratively with Claude. 12 courses, 188 modules (see build-stats.js for current counts).
 The entire app — data, UI, logic, styles — lives in one file: `src/ai-academy.html`.
 
 ## Tech Stack
@@ -154,13 +154,13 @@ quiz: [
 
 ## Current Courses
 Order follows the learner journey: model fundamentals → communicating with it → managing its inputs → grounding it in data → practical synthesis → connecting tools → autonomous agents → applying AI to software engineering practice → a specialized vertical.
-1. llm — LLM Fundamentals (16 modules)
+1. llm — LLM Fundamentals (19 modules)
 2. prompts — Prompt Engineering (14 modules)
-3. ctx — Context Engineering (14 modules)
+3. ctx — Context Engineering (15 modules)
 4. rag — RAG Deep Dive (14 modules)
-5. skills — AI Skills Training (17 modules)
+5. skills — AI Skills Training (21 modules)
 6. mcp — Model Context Protocol (16 modules)
-7. agents — Agentic AI Systems (16 modules)
+7. agents — Agentic AI Systems (21 modules)
 8. vibe — Managing Vibe-Coded Projects (15 modules)
 9. qa — QA Stack & GitHub Actions (14 modules)
 10. docker — Docker with AI (13 modules)
