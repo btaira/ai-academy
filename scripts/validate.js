@@ -55,6 +55,16 @@ for (const [i, entry] of entries.entries()) {
   if (actualId !== expectedId) errors.push(key + ': expected root ' + expectedId + ', got ' + actualId);
 }
 
+// Panels are template literals, which consume single backslashes: C:\models would show as C:models.
+// Only \\ (a visible backslash), \` and \$ are allowed inside panel source.
+const panelStartLine = html.slice(0, html.indexOf(panelSource)).split('\n').length;
+for (const match of panelSource.matchAll(/\\([\s\S])/g)) {
+  if ('\\`$'.includes(match[1])) continue;
+  const line = panelStartLine + panelSource.slice(0, match.index).split('\n').length - 1;
+  errors.push('Line ' + line + ': single backslash is lost on the page, write \\\\ instead: ' +
+    JSON.stringify(panelSource.slice(Math.max(0, match.index - 20), match.index + 15)));
+}
+
 const courseIds = new Set();
 const moduleKeys = new Set();
 const available = courses.filter(course => course.status === 'available');

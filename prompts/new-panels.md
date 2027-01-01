@@ -32,6 +32,7 @@ ESCAPING RULES (critical — violations cause JS parse errors):
 - GitHub Actions ${{ expr }} → &#36;{{ expr }}
 - Triple backticks → &#96;&#96;&#96;
 - Inline backtick code → <code class="inline">text</code>
+- Backslash in code (C:\models, "\n", line continuations) → write \\ (a single one vanishes from the page)
 
 COMPONENTS TO USE FREELY:
 - .card-grid / .card for feature overviews
