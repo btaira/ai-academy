@@ -92,6 +92,7 @@ Each course gets a CSS class in the style block:
 3. **Triple backticks** ` ``` ` in code examples → escape as `&#96;&#96;&#96;`
 4. **Inline backticks** in prose (e.g. `` `npm run dev` ``) → use `<code class="inline">npm run dev</code>`
 5. **Template literal `${`** in code examples → escape `$` as `&#36;`
+6. **Backslashes** in code examples (`C:\models`, `"\n"`, shell line continuations) → write `\\`. A single backslash causes no error: it just disappears from the page. `validate.js` fails on it.
 
 ## Key Commands
 ```bash
